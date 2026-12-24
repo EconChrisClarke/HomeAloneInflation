@@ -24,7 +24,7 @@ Edit `js/data.js`. It is the only file with numbers in it.
 4. Open each item's `url` and swap it if Walmart now sells the product on a different page.
 5. Add `pizza` if you priced the ten-pizza order. Leave it `null` if not.
 
-The year appears on the page once all ten prices are in. Totals, headlines, charts and the CSV download update by themselves. Save that year's price screenshot as `img/prices-YEAR.webp` (1080 x 1404) so it shows in the gallery, and update the table above.
+The year appears on the page once all ten prices are in. Totals, headlines, charts and the CSV download update by themselves. Save that year's price screenshot as `img/prices-YEAR.webp` (1080 x 1404) so it shows in the gallery, and update the table above. Rewrite the sentence about this year's biggest mover under the opening chart in `index.html`; it is typed by hand.
 
 To start a new year, copy the last block in `js/data.js` and set the shelf prices to `null`.
 

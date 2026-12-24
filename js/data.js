@@ -96,7 +96,7 @@ window.HOME_ALONE = {
     },
     2026: {
       weekly: 1239, foodCpi: 323.570, cpi: 336.040,
-      pizza: null,
+      pizza: 101.78,
       items: {
         milk:   { shelf: 2.16, pack: 'half gallon', scale: [1, 1] },
         tp:     { shelf: 7.26, pack: '6 rolls',     scale: [2, 3] },

@@ -20,7 +20,7 @@
   let year = last, picked = 'tide';
 
   // ---- hero ----
-  $('lights').innerHTML = A.lights(); $('logo').innerHTML = A.logo;
+  $('lights').innerHTML = A.lights(); document.querySelectorAll('.logo').forEach(e => { e.innerHTML = A.logo; });
   $('h-now').textContent = usd(total(last));
   $('h-when').textContent = `${waiting.some(y => y > last) ? `In ${last}` : 'Today'} the same cart ${waiting.some(y => y > last) ? 'was' : 'is'}`;
   // name the item behind most of the change, if one item is
@@ -43,13 +43,12 @@
   // ---- quantities: the heart of the index ----
   const sticker = y => D.items.reduce((s, i) => s + D.years[y].items[i.id].shelf * (1 + D.tax[i.tax]), 0);
   const y0 = priced[0], num = p => parseFloat(p.pack), chg = (f, a = y0, b = last) => 100 * (f(b) / f(a) - 1);
-  const sc = chg(sticker), ac = chg(total);
-  $('versus').innerHTML = [['What most people do', sticker, sc, 'Add up the prices on the shelf, whatever the size'], ['Control for the same quantity', total, ac, 'The Home Alone Price Index']].map(([h, f, c, n], i) => `<div class="${i ? 'us' : ''}"><h3>${h}</h3><b>${pct(c)}</b><p>${usd(f(y0))} in ${y0} to ${usd(f(last))} in ${last}</p><small>${n}</small></div>`).join('');
   const T = y => D.years[y].items.tide, flatTide = priced.every(y => T(y).shelf === T(y0).shelf), perOz = 100 * ((T(last).shelf / num(T(last))) / (T(y0).shelf / num(T(y0))) - 1);
-  $('tide-say').textContent = `${flatTide ? `The 64-load bottle of Tide Original has cost ${usd(T(y0).shelf)} every year since ${y0}` : `The 64-load bottle of Tide Original cost ${usd(T(y0).shelf)} in ${y0} and ${usd(T(last).shelf)} in ${last}`}. The bottle went from ${num(T(y0))} to ${num(T(last))} fluid ounces, so each ounce costs ${pct(perOz).replace('+', '')} more. Both packages advertise the same amount of loads: 64 loads. Considering they did not announce a formula change, I'm going to count this as shrinkflation. And a pretty sneaky one at that. To keep the quantity at 64 fl oz, I use ${priced.map(y => `64/${num(T(y))} in ${y}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`;
+  const cut = `the package went from ${num(T(y0))} fl oz in ${y0} to ${num(T(last))} fl oz in ${last}`;
+  $('tide-say').innerHTML = `Over the last ${last - y0 + 1} years, Tide Original demonstrated shrinkflation. ${flatTide ? `While the price has remained the same ${usd(T(y0).shelf)}, ${cut}` : `The price went from ${usd(T(y0).shelf)} to ${usd(T(last).shelf)}, while ${cut}`}. So, <a href="https://www.bls.gov/opub/btn/volume-12/measuring-shrinkflation-and-its-impact-on-inflation.htm">as the BLS does with the CPI</a>, calculating the price per ounce, we see a cumulative ${Math.round(perOz)}% inflation. Peculiarly, both packages advertise the same 64 loads. Pretty sneaky shrinkflation!`;
   $('jugs').style.setProperty('--n', priced.length);
   $('jugs').innerHTML = priced.map(y => `<div>${A.jug(num(T(y)) / num(T(y0)), 'jug' + y)}<p><b>${num(T(y))} fl oz</b>${usd(T(y).shelf)} in ${y}</p></div>`).join('');
-  $('hide-sub').textContent = `Here is the change in price from ${y0} to ${last}, on the shelf and per ounce.`;
+  $('hide-sub').textContent = `In our basket, the Tropicana orange juice and Marie Callender's turkey dinner also experienced shrinkflation. Here are the changes from ${y0} to ${last}.`;
   $('hides').innerHTML = ['tide', 'oj', 'turkey'].map(id => { const i = item[id], P = y => D.years[y].items[id], s = chg(y => P(y).shelf), o = chg(y => P(y).shelf / num(P(y)));
     return `<div>${A.icon(id)}<h4>${i.name}</h4><p>${P(y0).pack} to ${P(last).pack}</p><dl><div><dt>On the shelf</dt><dd>${Math.abs(s) < .05 ? 'No change' : pct(s)}</dd></div><div class="oz"><dt>Per ounce</dt><dd>${pct(o)}</dd></div></dl></div>`; }).join('');
   const counted = p => p.scale[0] === p.scale[1] ? 'As sold' : `Price × ${p.scale[0]}/${p.scale[1]}`;
@@ -111,18 +110,19 @@
 
   // ---- affordability ----
   const shares = done.map(share), low = Math.min(...shares), record = share(last) === low;
-  $('share-h').textContent = record ? "It's the most affordable Home Alone yet" : `${last} is ${['the', 'the second', 'the third'][[...shares].sort((a, b) => a - b).indexOf(share(last))] || 'not the'} most affordable Home Alone yet`;
+  $('share-h').textContent = record ? "It's the most affordable Home Alone yet" : share(last) > share(before) ? 'Home Alone affordability worsened this year, halting long term improvement' : 'Home Alone affordability improved this year';
   $('share').innerHTML = done.map((y, i) => `<div>${share(y).toFixed(2)}%<i style="height:${86 * share(y) / Math.max(...shares) * (innerWidth > 860 ? 3.2 : 2.6)}px;background:${i % 2 ? C.pine : C.red}"></i><span>${y}</span></div>`).join('');
   const L = D.years[last], B = D.years[base];
   const since = [['Median weekly earnings', L.weekly / B.weekly, C.pine], ['All consumer prices', L.cpi / B.cpi, '#6B7280'], ['Grocery prices', L.foodCpi / B.foodCpi, '#6B7280'], ["Kevin's cart", total(last) / total(base), C.red]].sort((a, b) => b[1] - a[1]);
-  $('since-h').textContent = since[0][0] === 'Median weekly earnings' ? 'Median wages grew even more' : 'How the cart compares';
+  $('since-h').textContent = since[0][0] === 'Median weekly earnings' ? 'Median wages grew more than cost of living' : 'How the cart compares';
   $('since-sub').textContent = `Percent increase, ${base} to ${last}`;
   $('since').innerHTML = since.map(([n, x, c]) => `<p>${n}<span><i style="width:${80 * (x - 1) / (since[0][1] - 1)}%;background:${c}"></i>${pct(100 * (x - 1), 0)}</span></p>`).join('');
   const clock = y => { const m = Math.round(total(y) / (D.years[y].weekly / 40) * 60); return `${Math.floor(m / 60)} hour${m >= 120 ? 's' : ''} ${m % 60} minutes`; };
-  $('work').textContent = `At the median full-time wage and a 40-hour week, Kevin's cart took ${clock(base)} of work in ${base}. In ${last} it took ${clock(last)}.`;
+  $('work').textContent = `At the median full-time wage, Kevin's cart took ${clock(base)} of work in ${base}. In ${last} it took ${clock(last)}.`;
 
   // ---- movers ----
   const pairs = priced.slice(1).map((y, i) => [priced[i], y]).reverse();
+  if (priced.length > 2) pairs.push([priced[0], last]);
   const short = { milk: 'Great Value milk', tp: 'Quilted Northern', bread: 'Wonder Bread', tide: 'Tide', oj: 'Tropicana', sheets: 'Snuggle', wrap: 'Great Value plastic wrap', turkey: "Marie Callender's", mac: "Stouffer's", army: 'toy army men' };
   const cap = s => s[0].toUpperCase() + s.slice(1);
   $('pairs').innerHTML = pairs.map(([a, b], i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">${a} to ${b}</button>`).join('');
@@ -130,7 +130,7 @@
   function movers([a, b]) {
     const ch = D.items.map(i => ({ id: i.id, name: i.name, v: 100 * (adj(b, i.id) / adj(a, i.id) - 1) })).sort((x, y) => y.v - x.v);
     const top = ch[0], bot = ch.at(-1), lim = Math.max(...ch.map(c => Math.abs(c.v)));
-    $('move-note').textContent = b === last ? why : '';
+    $('move-note').textContent = b === last && a === before ? why : '';
     $('move-h').textContent = top.v > 0.05 && bot.v < -0.05 ? `${cap(short[top.id])} went up the most, ${short[bot.id]} fell the most` : 'What moved in the cart';
     const row = (n, v, cls = '') => { const w = (innerWidth > 860 ? 38 : 30) * Math.abs(v) / lim, up = v > 0, flat = Math.abs(v) < 0.05;
       return `<div class="row ${cls}"><span>${n}</span><div class="track">${flat ? '' : `<i style="width:${w}%;left:${up ? 50 : 50 - w}%;background:${cls ? C.gold : up ? '#E8605F' : '#4FB286'}"></i>`}<b style="${up || flat ? `left:calc(${50 + (flat ? 0 : w)}% + 10px)` : `right:calc(${50 + w}% + 8px)`}">${flat ? 'No change' : pct(v)}</b></div></div>`; };
