@@ -7,21 +7,22 @@
    shelf : price on the Walmart page, in dollars
    pack  : what that price buys today, as text
    scale : [a, b] multiplies the shelf price by a/b to match the size being
-           tracked. Use [1, 1] when no adjustment is needed.             */
+           tracked. Use [1, 1] when no adjustment is needed.
+   url   : the Walmart page people see when they click an item today         */
 window.HOME_ALONE = {
   tax: { grocery: 0.01, general: 0.10 },   // Illinois rates used since 2023
 
   items: [
-    { id: 'milk',   name: 'Whole milk',             size: 'half gallon',    tax: 'grocery' },
-    { id: 'tp',     name: 'Quilted Northern',       size: '4 rolls',        tax: 'general' },
-    { id: 'bread',  name: 'Wonder Bread',           size: '1 loaf',         tax: 'grocery' },
-    { id: 'tide',   name: 'Tide detergent',         size: '64 fl oz',       tax: 'general' },
-    { id: 'oj',     name: 'Tropicana orange juice', size: '52 fl oz',       tax: 'grocery' },
-    { id: 'sheets', name: 'Snuggle dryer sheets',   size: '20 sheets',      tax: 'general' },
-    { id: 'wrap',   name: 'Plastic wrap',           size: '100 sq ft',      tax: 'general' },
-    { id: 'turkey', name: 'Turkey TV dinner',       size: '13 oz',          tax: 'grocery' },
-    { id: 'mac',    name: 'Mac & cheese dinner',    size: '12 oz',          tax: 'grocery' },
-    { id: 'army',   name: 'Toy army men',           size: '1 set',          tax: 'general' }
+    { id: 'milk',   name: 'Whole milk',             size: 'half gallon',    tax: 'grocery', url: 'https://www.walmart.com/ip/10450118' },
+    { id: 'tp',     name: 'Quilted Northern',       size: '4 rolls',        tax: 'general', url: 'https://www.walmart.com/ip/1271526795' },
+    { id: 'bread',  name: 'Wonder Bread',           size: '20 oz loaf',     tax: 'grocery', url: 'https://www.walmart.com/ip/37858875' },
+    { id: 'tide',   name: 'Tide detergent',         size: '64 fl oz',       tax: 'general', url: 'https://www.walmart.com/ip/5060916272' },
+    { id: 'oj',     name: 'Tropicana orange juice', size: '52 fl oz',       tax: 'grocery', url: 'https://www.walmart.com/ip/5512318310' },
+    { id: 'sheets', name: 'Snuggle dryer sheets',   size: '20 sheets',      tax: 'general', url: 'https://www.walmart.com/ip/13908606' },
+    { id: 'wrap',   name: 'Plastic wrap',           size: '100 sq ft',      tax: 'general', url: 'https://www.walmart.com/ip/184907101' },
+    { id: 'turkey', name: 'Turkey TV dinner',       size: '13 oz',          tax: 'grocery', url: 'https://www.walmart.com/ip/857503098' },
+    { id: 'mac',    name: 'Mac & cheese dinner',    size: '12 oz',          tax: 'grocery', url: 'https://www.walmart.com/ip/10804764' },
+    { id: 'army',   name: 'Toy army men',           size: '1 set',          tax: 'general', url: 'https://www.walmart.com/ip/18359070866' }
   ],
 
   /* weekly  : median usual weekly earnings, full-time, Q3 (FRED LES1252881500Q)
@@ -39,7 +40,7 @@ window.HOME_ALONE = {
       items: {
         milk:   { shelf: 2.40,  pack: 'half gallon', scale: [1, 1] },
         tp:     { shelf: 6.98,  pack: '6 rolls',     scale: [2, 3] },
-        bread:  { shelf: 2.92,  pack: '1 loaf',      scale: [1, 1] },
+        bread:  { shelf: 2.92,  pack: '20 oz loaf',  scale: [1, 1] },
         tide:   { shelf: 12.97, pack: '92 fl oz',    scale: [2, 3] }, // 64/92, rounded to 2/3 in the 2023 write-up
         oj:     { shelf: 3.94,  pack: '52 fl oz',    scale: [1, 1] },
         sheets: { shelf: 1.97,  pack: '40 sheets',   scale: [1, 2] },
@@ -55,7 +56,7 @@ window.HOME_ALONE = {
       items: {
         milk:   { shelf: 2.04,  pack: 'half gallon', scale: [1, 1] },
         tp:     { shelf: 6.98,  pack: '6 rolls',     scale: [2, 3] },
-        bread:  { shelf: 2.92,  pack: '1 loaf',      scale: [1, 1] },
+        bread:  { shelf: 2.92,  pack: '20 oz loaf',  scale: [1, 1] },
         tide:   { shelf: 12.97, pack: '84 fl oz',    scale: [64, 84] },
         oj:     { shelf: 3.96,  pack: '46 fl oz',    scale: [52, 46] },
         sheets: { shelf: 1.97,  pack: '40 sheets',   scale: [1, 2] },
@@ -71,7 +72,7 @@ window.HOME_ALONE = {
       items: {
         milk:   { shelf: 1.92,  pack: 'half gallon', scale: [1, 1] },
         tp:     { shelf: 6.98,  pack: '6 rolls',     scale: [2, 3] },
-        bread:  { shelf: 2.47,  pack: '1 loaf',      scale: [1, 1] },
+        bread:  { shelf: 2.47,  pack: '20 oz loaf',  scale: [1, 1] },
         tide:   { shelf: 12.97, pack: '80 fl oz',    scale: [64, 80] },
         oj:     { shelf: 4.34,  pack: '46 fl oz',    scale: [52, 46] },
         sheets: { shelf: 1.97,  pack: '40 sheets',   scale: [1, 2] },
@@ -87,7 +88,7 @@ window.HOME_ALONE = {
       items: {   // fill in shelf prices; check each pack size before trusting its scale
         milk:   { shelf: null, pack: 'half gallon', scale: [1, 1] },
         tp:     { shelf: null, pack: '6 rolls',     scale: [2, 3] },
-        bread:  { shelf: null, pack: '1 loaf',      scale: [1, 1] },
+        bread:  { shelf: null, pack: '20 oz loaf',  scale: [1, 1] },
         tide:   { shelf: null, pack: '80 fl oz',    scale: [64, 80] },
         oj:     { shelf: null, pack: '46 fl oz',    scale: [52, 46] },
         sheets: { shelf: null, pack: '40 sheets',   scale: [1, 2] },

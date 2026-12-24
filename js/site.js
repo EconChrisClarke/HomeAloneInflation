@@ -41,12 +41,12 @@
 
   function receipt() {
     const Y = D.years[year], movie = !Y.items;
-    const rows = D.items.map(i => `<tr class="${i.id === picked ? 'on' : ''}"><td>${i.name}<small>${i.size}</small></td><td>${movie ? '' : usd(adj(year, i.id))}</td></tr>`).join('');
+    const rows = D.items.map(i => `<tr class="${i.id === picked ? 'on' : ''}"><td>${movie ? i.name : `<a href="${i.url}" target="_blank" rel="noopener">${i.name}</a>`}<small>${i.size}</small></td><td>${movie ? '' : usd(adj(year, i.id))}</td></tr>`).join('');
     const i = priced.indexOf(year), prev = i > 0 ? priced[i - 1] : null;
     const foot = movie ? 'Item prices are not shown in the movie.' : prev ? `${pct(100 * (total(year) / total(prev) - 1))} from ${prev}` : `${(total(year) / total(base)).toFixed(2)} times the 1990 total`;
     $('paper').innerHTML = `<h3>Kevin's groceries</h3><p class="st">${movie ? 'Chicago suburbs, in the movie' : 'Walmart.com, Pullman, WA'}<br>December ${year}</p>
       <table>${rows}${movie ? `<tr class="rule"><td>Coupon</td><td>−${usd(Y.coupon)}</td></tr><tr class="tot"><td>Total</td><td>${usd(Y.movieTotal)}</td></tr>`
-        : `<tr class="rule"><td>Subtotal</td><td>${usd(subOf(year))}</td></tr><tr><td>Tax<small>1% groceries, 10% other</small></td><td>${usd(taxOf(year))}</td></tr><tr class="tot"><td>Total</td><td>${usd(total(year))}</td></tr>`}</table><p class="foot">${foot}</p>`;
+        : `<tr class="rule"><td>Subtotal</td><td>${usd(subOf(year))}</td></tr><tr><td>Tax<small>1% groceries, 10% other</small></td><td>${usd(taxOf(year))}</td></tr><tr class="tot"><td>Total</td><td>${usd(total(year))}</td></tr>`}</table><p class="foot">${foot}</p>${movie ? '' : '<p class="st">Item names link to today\'s Walmart listing.</p>'}`;
   }
   $('goods').innerHTML = D.items.map(i => `<button class="good" type="button" data-id="${i.id}" aria-pressed="${i.id === picked}" aria-label="${i.name}" title="${i.name}">${A.icon(i.id)}</button>`).join('');
   $('goods').addEventListener('click', e => {
@@ -59,7 +59,7 @@
     const say = picked === 'army' ? `${usd(p.shelf)} for a set in ${last}. The set on the shelf changes every year, so this one is a rough match.`
       : same ? `${usd(p.shelf)} on the shelf in ${last}. No size adjustment needed.`
       : `In ${last} the shelf had ${p.pack} for ${usd(p.shelf)}. Scaled to ${i.size}, that is ${usd(adj(last, picked))}.`;
-    $('detail').innerHTML = `<h3>${i.name}</h3><p class="say">${say}</p><div class="mini">${priced.map(y => `<div>${usd(adj(y, picked))}<i style="height:${(innerWidth > 860 ? 290 : 105) * adj(y, picked) / max}px;background:${y === last ? C.red : '#E3A5A8'}"></i>${y}</div>`).join('')}</div>`;
+    $('detail').innerHTML = `<h3>${i.name}</h3><p class="say">${say}</p><p class="today"><a href="${i.url}" target="_blank" rel="noopener">See today's price at Walmart</a></p><div class="mini">${priced.map(y => `<div>${usd(adj(y, picked))}<i style="height:${(innerWidth > 860 ? 290 : 105) * adj(y, picked) / max}px;background:${y === last ? C.red : '#E3A5A8'}"></i>${y}</div>`).join('')}</div>`;
   }
   receipt(); detail();
 
@@ -96,13 +96,17 @@
   $('jugs').innerHTML = tide.map(([y, oz]) => `<div>${A.jug(oz / tide[0][1], 'jug' + y)}<p><b>${oz} fl oz</b>${usd(D.years[y].items.tide.shelf)} in ${y}</p></div>`).join('');
   $('pies').innerHTML = done.filter(y => D.years[y].pizza).map(y => { const s = 100 * D.years[y].pizza / monthly(y); return `<div>${A.pizza(s)}<p><b>${usd(D.years[y].pizza)}</b>${y}, ${s.toFixed(2)}% of a month's pay</p></div>`; }).join('');
 
-  // ---- csv ----
+  // ---- spreadsheet ----
+  const tabs = SHEET.build(D, { adj, sub: subOf, tax: taxOf, total, monthly, share }, done);
+  SHEET.mount($('grid'), tabs);
+  const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+  $('xlsx').addEventListener('click', () => save(SHEET.xlsx(tabs), 'home-alone-price-index.xlsx'));
+
   $('csv').addEventListener('click', () => {
-    const q = v => /[",]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v, out = [['year', 'item', 'size_tracked', 'shelf_price', 'package', 'scale', 'adjusted_price', 'tax_rate']];
-    priced.forEach(y => D.items.forEach(i => { const p = D.years[y].items[i.id]; out.push([y, i.name, i.size, p.shelf.toFixed(2), p.pack, (p.scale[0] / p.scale[1]).toFixed(4), adj(y, i.id).toFixed(4), D.tax[i.tax]]); }));
-    done.forEach(y => out.push([y, 'TOTAL WITH TAX', '', '', '', '', total(y).toFixed(4), '']));
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.map(r => r.map(q).join(',')).join('\n') + '\n'], { type: 'text/csv' }));
-    a.download = 'home-alone-price-index.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    const q = v => /[",]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v, out = [['year', 'item', 'size_tracked', 'shelf_price', 'package', 'scale', 'adjusted_price', 'tax_rate', 'current_listing']];
+    priced.forEach(y => D.items.forEach(i => { const p = D.years[y].items[i.id]; out.push([y, i.name, i.size, p.shelf.toFixed(2), p.pack, (p.scale[0] / p.scale[1]).toFixed(4), adj(y, i.id).toFixed(4), D.tax[i.tax], i.url]); }));
+    done.forEach(y => out.push([y, 'TOTAL WITH TAX', '', '', '', '', total(y).toFixed(4), '', '']));
+    save(new Blob([out.map(r => r.map(q).join(',')).join('\n') + '\n'], { type: 'text/csv' }), 'home-alone-price-index.csv');
   });
 
   // ---- snow ----

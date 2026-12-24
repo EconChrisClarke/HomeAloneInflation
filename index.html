@@ -25,13 +25,13 @@
   <canvas id="snow" aria-hidden="true"></canvas>
   <nav class="bar" aria-label="Main">
     <a class="brand" href="#top" id="top">Home Alone Price Index</a>
-    <div class="links"><a href="#receipt">Receipt</a><a href="#paychecks">Paychecks</a><a href="#pizza">Pizza</a><a href="#method">Method</a></div>
+    <div class="links"><a href="#receipt">Receipt</a><a href="#paychecks">Paychecks</a><a href="#pizza">Pizza</a><a href="#sheet">Spreadsheet</a><a href="#method">Method</a></div>
   </nav>
   <div class="hero-in">
     <div class="hero-text">
       <h1>Kevin paid <span class="was">$19.83</span> for groceries. <span id="h-when">In 2025 the same cart cost</span> <span class="now" id="h-now">$42.54</span>.</h1>
       <p class="lede" id="h-lede">I refill the <i>Home Alone</i> shopping cart every December. The bill has more than doubled since 1990. The typical paycheck is 2.9 times what it was.</p>
-      <p class="acts"><a class="btn" href="#receipt">See the receipt</a><a class="btn ghost" href="#data">Get the data</a></p>
+      <p class="acts"><a class="btn" href="#receipt">See the receipt</a><a class="btn ghost" href="#sheet">Check my math</a></p>
       <p class="pending" id="pending" hidden></p>
     </div>
     <div class="house" id="house"></div>
@@ -106,6 +106,15 @@
   </div>
 </section>
 
+<section class="gold" id="sheet">
+  <div class="wrap">
+    <h2>Check my math</h2>
+    <p class="intro">This is the whole spreadsheet. Click any cell to see the formula behind it, or download it and change the numbers yourself.</p>
+    <div class="sheet" id="grid"></div>
+    <p class="acts"><button class="btn dark" id="xlsx" type="button">Download Excel file</button><button class="btn line" id="csv" type="button">Download CSV</button></p>
+  </div>
+</section>
+
 <section class="pine" id="years">
   <div class="wrap">
     <h2>Every year so far</h2>
@@ -124,13 +133,14 @@
       <h2>How I build the cart</h2>
       <p>Prices come from Walmart.com with pickup set to my local store in Pullman, Washington. It is one store in one small town, so treat this as a fun example and not a national statistic.</p>
       <p>When a package has changed size, I scale the price. A six-pack of toilet paper is counted at two thirds of its price, because Kevin bought four rolls. Orange juice is scaled to the 52 ounce bottle sold in 2023. Army men are priced by the set. The set had 50 pieces in 2023 and 100 since then.</p>
+      <p>Item links go to today's Walmart listing. The price you see depends on your store and the date, so it will not always match mine. They are plain links, and I earn nothing from them.</p>
       <p>The movie total includes tax and a $1 coupon. I use Illinois rates, 1% on groceries and 10% on everything else, and no coupon. Totals are added before rounding.</p>
       <p>The 2023 Tide price rounds 64/92 to two thirds. The 2023 article with Jadrian Wooten used Meijer prices near Chicago and came to $43.78. This series uses Walmart in every year.</p>
     </div>
     <div id="data">
       <h2>Take the data</h2>
-      <p>Every shelf price, package size and adjustment is in one file. Teachers, please use it.</p>
-      <p class="acts"><button class="btn" id="csv" type="button">Download CSV</button><a class="btn ghost" href="https://github.com/EconChrisClarke/HomeAloneInflation">View on GitHub</a></p>
+      <p>Every shelf price, package size and formula is in the spreadsheet above. Teachers, please use it.</p>
+      <p class="acts"><a class="btn" href="#sheet">Open the spreadsheet</a><a class="btn ghost" href="https://github.com/EconChrisClarke/HomeAloneInflation">View on GitHub</a></p>
       <a class="sig" href="https://www.tiktok.com/@econchrisclarke"><span id="logo"></span><span class="mark">ECON<br>CHRIS<br>CLARKE</span></a>
       <p class="fine">A fan project for teaching economics. Not affiliated with the film, its studio, or any store or brand named here.</p>
     </div>
@@ -138,6 +148,7 @@
 </footer>
 <script src="js/data.js"></script>
 <script src="js/art.js"></script>
+<script src="js/sheet.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
