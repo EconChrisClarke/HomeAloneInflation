@@ -8,10 +8,10 @@ window.SHEET = (() => {
   function build(D, calc, done) {
     const priced = done.filter(y => D.years[y].items), N = D.items.length, end = N + 1, S = N + 2, X = N + 3, T = N + 4;
     const tabs = priced.map((y, p) => {
-      const Y = D.years[y], rows = [['Item', 'Size tracked', 'Shelf price', 'Package sold', 'Size adjustment', 'Adjusted price', 'Tax rate', 'Tax'].map(h => t(h, 'h'))];
+      const Y = D.years[y], rows = [['Item', 'Size tracked', 'Shelf price', 'Package sold', 'Size adjustment', 'Adjusted price', 'Tax rate', 'Tax', 'Product detail'].map(h => t(h, 'h'))];
       D.items.forEach((i, r) => { const q = Y.items[i.id], R = r + 2, [a, b] = q.scale, rate = D.tax[i.tax];
-        rows.push([t(i.name), t(i.size), m(q.shelf), t(q.pack), n(a / b, a === b ? null : `${a}/${b}`), m(calc.adj(y, i.id), `C${R}*E${R}`), n(rate, null, 'p'), m(calc.adj(y, i.id) * rate, `F${R}*G${R}`)]); });
-      const line = (label, cell, k = 't') => rows.push([t(label, k), t(''), t(''), t(''), t(''), cell, t(''), t('')]);
+        rows.push([t(i.name), t(i.size), m(q.shelf), t(q.pack), n(a / b, a === b ? null : `${a}/${b}`), m(calc.adj(y, i.id), `C${R}*E${R}`), n(rate, null, 'p'), m(calc.adj(y, i.id) * rate, `F${R}*G${R}`), t(q.note || '')]); });
+      const line = (label, cell, k = 't') => rows.push([t(label, k), t(''), t(''), t(''), t(''), cell, t(''), t(''), t('')]);
       line('Subtotal', m(calc.sub(y), `SUM(F2:F${end})`)); line('Tax', m(calc.tax(y), `SUM(H2:H${end})`)); line('Total', { ...m(calc.total(y), `F${S}+F${X}`), k: 'mb' }, 'b');
       line('Median weekly earnings, Q3', m(Y.weekly)); line('Median monthly earnings', m(calc.monthly(y), `F${T + 1}*52/12`)); line('Cart as share of monthly earnings', n(calc.share(y) / 100, `F${T}/F${T + 2}`, 'p2'));
       if (p) line(`Change in total from ${priced[p - 1]}`, n(calc.total(y) / calc.total(priced[p - 1]) - 1, `F${T}/'${priced[p - 1]}'!F${T}-1`, 'p2'));
@@ -30,6 +30,9 @@ window.SHEET = (() => {
     across('CPI, food at home, November', (y, c, Y) => n(Y.foodCpi, null, 'n3')); link(D.links.foodCpi);
     across('Ten pizzas', (y, c, Y) => Y.pizza ? m(Y.pizza) : t('not priced')); link(D.links.pizza);
     across('Pizzas as share of monthly earnings', (y, c, Y) => Y.pizza ? n(Y.pizza / calc.monthly(y), `${c}${S + 6}/(${c}${S + 2}*52/12)`, 'p2') : t(''));
+    across('Total at shelf prices, no size adjustment', y => D.years[y].items ? m(calc.sticker(y), `SUMPRODUCT('${y}'!C2:C${end},1+'${y}'!G2:G${end})`) : t(''));
+    const R0 = rows.length, c0 = L(done.indexOf(priced[0]) + 1), since = (label, f, r) => across(label, (y, c) => D.years[y].items ? n(f(y) / f(priced[0]) - 1, `${c}${r}/$${c0}$${r}-1`, 'p2') : t(''));
+    since(`Change since ${priced[0]}, shelf prices`, calc.sticker, R0); since(`Change since ${priced[0]}, same quantities`, calc.total, S);
     // the numbers behind the opening chart
     const food = { ...D.priorFoodCpi }; Object.keys(D.years).forEach(y => { food[y] = D.years[y].foodCpi; });
     const ch = [['Year', 'CPI food at home, Nov', 'Cart total, Dec', 'Grocery inflation', 'Cart inflation'].map(h => t(h, 'h'))], col = y => L(done.indexOf(y) + 1);
@@ -56,7 +59,7 @@ window.SHEET = (() => {
       'xl/_rels/workbook.xml.rels': `${head}<Relationships xmlns="${NS}package/2006/relationships">${tabs.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId99" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
       'xl/styles.xml': `${head}<styleSheet ${main}><numFmts count="3"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00"/><numFmt numFmtId="165" formatCode="0.000"/><numFmt numFmtId="166" formatCode="0.0000"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><u/><sz val="11"/><color rgb="FFC71E1D"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F5C46"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="10">${[[0, 0, 0], [0, 1, 2], [0, 2, 0], [164, 0, 0], [164, 2, 0], [166, 0, 0], [165, 0, 0], [9, 0, 0], [10, 0, 0], [0, 3, 0]].map(([nf, fo, fi]) => `<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`
     };
-    tabs.forEach((s, i) => { files[`xl/worksheets/sheet${i + 1}.xml`] = `${head}<worksheet ${main}><sheetViews><sheetView workbookViewId="0"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="36" customWidth="1"/>${s.rows[0].map((c, x) => x ? `<col min="${x + 1}" max="${x + 1}" width="${c.v === 'Links' ? 52 : 18}" customWidth="1"/>` : '').join('')}</cols><sheetData>${s.rows.map((r, y) => `<row r="${y + 1}">${r.map((c, x) => cell(c, y, x)).join('')}</row>`).join('')}</sheetData></worksheet>`; });
+    tabs.forEach((s, i) => { files[`xl/worksheets/sheet${i + 1}.xml`] = `${head}<worksheet ${main}><sheetViews><sheetView workbookViewId="0"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="44" customWidth="1"/>${s.rows[0].map((c, x) => x ? `<col min="${x + 1}" max="${x + 1}" width="${c.v === 'Links' ? 52 : c.v === 'Product detail' ? 42 : 18}" customWidth="1"/>` : '').join('')}</cols><sheetData>${s.rows.map((r, y) => `<row r="${y + 1}">${r.map((c, x) => cell(c, y, x)).join('')}</row>`).join('')}</sheetData></worksheet>`; });
     return zip(files);
   }
   function zip(files) {

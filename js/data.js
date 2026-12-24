@@ -8,21 +8,22 @@
    pack  : what that price buys today, as text
    scale : [a, b] multiplies the shelf price by a/b to match the size being
            tracked. Use [1, 1] when no adjustment is needed.
+   note  : what exactly was on the shelf that year, shown on the receipt
    url   : the Walmart page people see when they click an item today         */
 window.HOME_ALONE = {
   tax: { grocery: 0.01, general: 0.10 },   // Illinois rates used since 2023
 
   items: [
-    { id: 'milk',   name: 'Whole milk',             size: 'half gallon',    tax: 'grocery', url: 'https://www.walmart.com/ip/10450118' },
-    { id: 'tp',     name: 'Quilted Northern',       size: '4 rolls',        tax: 'general', url: 'https://www.walmart.com/ip/1271526795' },
-    { id: 'bread',  name: 'Wonder Bread',           size: '20 oz loaf',     tax: 'grocery', url: 'https://www.walmart.com/ip/37858875' },
-    { id: 'tide',   name: 'Tide detergent',         size: '64 fl oz',       tax: 'general', url: 'https://www.walmart.com/ip/5060916272' },
-    { id: 'oj',     name: 'Tropicana orange juice', size: '52 fl oz',       tax: 'grocery', url: 'https://www.walmart.com/ip/5512318310' },
-    { id: 'sheets', name: 'Snuggle dryer sheets',   size: '20 sheets',      tax: 'general', url: 'https://www.walmart.com/ip/13908606' },
-    { id: 'wrap',   name: 'Plastic wrap',           size: '100 sq ft',      tax: 'general', url: 'https://www.walmart.com/ip/184907101' },
-    { id: 'turkey', name: 'Turkey TV dinner',       size: '13 oz',          tax: 'grocery', url: 'https://www.walmart.com/ip/857503098' },
-    { id: 'mac',    name: 'Mac & cheese dinner',    size: '12 oz',          tax: 'grocery', url: 'https://www.walmart.com/ip/10804764' },
-    { id: 'army',   name: 'Toy army men',           size: '1 set',          tax: 'general', url: 'https://www.walmart.com/ip/18359070866' }
+    { id: 'milk', name: 'Great Value whole milk', size: 'half gallon',    tax: 'grocery', url: 'https://www.walmart.com/ip/10450118' },
+    { id: 'tp', name: 'Quilted Northern Ultra Plush toilet paper', size: '4 rolls',        tax: 'general', url: 'https://www.walmart.com/ip/1271526795' },
+    { id: 'bread', name: 'Wonder Bread Classic White', size: '20 oz loaf',     tax: 'grocery', url: 'https://www.walmart.com/ip/37858875' },
+    { id: 'tide', name: 'Tide Original liquid detergent', size: '64 fl oz',       tax: 'general', url: 'https://www.walmart.com/ip/5060916272' },
+    { id: 'oj', name: 'Tropicana Pure Premium orange juice', size: '52 fl oz',       tax: 'grocery', url: 'https://www.walmart.com/ip/5478658166' },
+    { id: 'sheets', name: 'Snuggle Blue Sparkle dryer sheets', size: '20 sheets',      tax: 'general', url: 'https://www.walmart.com/ip/13908606' },
+    { id: 'wrap', name: 'Great Value plastic wrap', size: '100 sq ft',      tax: 'general', url: 'https://www.walmart.com/ip/184907101' },
+    { id: 'turkey', name: "Marie Callender's turkey dinner", size: '13 oz',          tax: 'grocery', url: 'https://www.walmart.com/ip/857503098' },
+    { id: 'mac', name: "Stouffer's macaroni & cheese", size: '12 oz',          tax: 'grocery', url: 'https://www.walmart.com/ip/10804764' },
+    { id: 'army', name: 'Toy army men', size: '1 set',          tax: 'general', url: 'https://www.walmart.com/ip/21594808815' }
   ],
 
   /* Grocery CPI for the November before the first modern cart, so 2023 has a rate. */
@@ -53,12 +54,12 @@ window.HOME_ALONE = {
         tp:     { shelf: 6.98,  pack: '6 rolls',     scale: [2, 3] },
         bread:  { shelf: 2.92,  pack: '20 oz loaf',  scale: [1, 1] },
         tide:   { shelf: 12.97, pack: '92 fl oz',    scale: [64, 92] },
-        oj:     { shelf: 3.94,  pack: '52 fl oz',    scale: [1, 1] },
+        oj:     { shelf: 3.94,  pack: '52 fl oz',    scale: [1, 1], note: 'Original, No Pulp' },
         sheets: { shelf: 1.97,  pack: '40 sheets',   scale: [1, 2] },
         wrap:   { shelf: 1.97,  pack: '200 sq ft',   scale: [1, 2] },
-        turkey: { shelf: 3.48,  pack: '13 oz',       scale: [1, 1] },
+        turkey: { shelf: 3.48,  pack: '13 oz',       scale: [1, 1], note: 'Honey Roasted Turkey Breast' },
         mac:    { shelf: 3.27,  pack: '12 oz',       scale: [1, 1] },
-        army:   { shelf: 8.92,  pack: '50 pieces',   scale: [1, 1] }
+        army:   { shelf: 8.92,  pack: '50 pieces',   scale: [1, 1], note: 'JA-RU Team Xtreme Soldiers, 50 pieces' }
       }
     },
     2024: {
@@ -69,12 +70,12 @@ window.HOME_ALONE = {
         tp:     { shelf: 6.98,  pack: '6 rolls',     scale: [2, 3] },
         bread:  { shelf: 2.92,  pack: '20 oz loaf',  scale: [1, 1] },
         tide:   { shelf: 12.97, pack: '84 fl oz',    scale: [64, 84] },
-        oj:     { shelf: 3.96,  pack: '46 fl oz',    scale: [52, 46] },
+        oj:     { shelf: 3.96,  pack: '46 fl oz',    scale: [52, 46], note: 'Original, Some Pulp' },
         sheets: { shelf: 1.97,  pack: '40 sheets',   scale: [1, 2] },
         wrap:   { shelf: 1.97,  pack: '200 sq ft',   scale: [1, 2] },
-        turkey: { shelf: 3.48,  pack: '13 oz',       scale: [1, 1] },
+        turkey: { shelf: 3.48,  pack: '13 oz',       scale: [1, 1], note: 'Honey Roasted Turkey Breast' },
         mac:    { shelf: 2.97,  pack: '12 oz',       scale: [1, 1] },
-        army:   { shelf: 7.42,  pack: '100 pieces',  scale: [1, 1] }
+        army:   { shelf: 7.42,  pack: '100 pieces',  scale: [1, 1], note: '100 pieces, 1.5 inch (3.8 cm) figures' }
       }
     },
     2025: {
@@ -85,28 +86,28 @@ window.HOME_ALONE = {
         tp:     { shelf: 6.98,  pack: '6 rolls',     scale: [2, 3] },
         bread:  { shelf: 2.47,  pack: '20 oz loaf',  scale: [1, 1] },
         tide:   { shelf: 12.97, pack: '80 fl oz',    scale: [64, 80] },
-        oj:     { shelf: 4.34,  pack: '46 fl oz',    scale: [52, 46] },
+        oj:     { shelf: 4.34,  pack: '46 fl oz',    scale: [52, 46], note: 'Original, Some Pulp' },
         sheets: { shelf: 1.97,  pack: '40 sheets',   scale: [1, 2] },
         wrap:   { shelf: 2.14,  pack: '200 sq ft',   scale: [1, 2] },
-        turkey: { shelf: 3.48,  pack: '11.85 oz',    scale: [13, 11.85] }, // Turkey Breast & Stuffing; 2023-24 was Honey Roasted Turkey Breast
+        turkey: { shelf: 3.48,  pack: '11.85 oz',    scale: [13, 11.85], note: 'Roasted Turkey Breast & Stuffing' },
         mac:    { shelf: 2.97,  pack: '12 oz',       scale: [1, 1] },
-        army:   { shelf: 6.82,  pack: '100 pieces',  scale: [1, 1] }
+        army:   { shelf: 6.82,  pack: '100 pieces',  scale: [1, 1], note: '100 pieces, 2 inch figures' }
       }
     },
     2026: {
       weekly: 1239, foodCpi: 323.570, cpi: 336.040,
       pizza: null,
-      items: {   // fill in shelf prices; check each pack size before trusting its scale
-        milk:   { shelf: null, pack: 'half gallon', scale: [1, 1] },
-        tp:     { shelf: null, pack: '6 rolls',     scale: [2, 3] },
-        bread:  { shelf: null, pack: '20 oz loaf',  scale: [1, 1] },
-        tide:   { shelf: null, pack: '80 fl oz',    scale: [64, 80] },
-        oj:     { shelf: null, pack: '46 fl oz',    scale: [52, 46] },
-        sheets: { shelf: null, pack: '40 sheets',   scale: [1, 2] },
-        wrap:   { shelf: null, pack: '200 sq ft',   scale: [1, 2] },
-        turkey: { shelf: null, pack: '11.85 oz',    scale: [13, 11.85] },
-        mac:    { shelf: null, pack: '12 oz',       scale: [1, 1] },
-        army:   { shelf: null, pack: '100 pieces',  scale: [1, 1] }
+      items: {
+        milk:   { shelf: 2.16, pack: 'half gallon', scale: [1, 1] },
+        tp:     { shelf: 7.26, pack: '6 rolls',     scale: [2, 3] },
+        bread:  { shelf: 2.47, pack: '20 oz loaf',  scale: [1, 1] },
+        tide:   { shelf: 12.97, pack: '80 fl oz',    scale: [64, 80] },
+        oj:     { shelf: 3.88, pack: '46 fl oz',    scale: [52, 46], note: 'Original, Some Pulp' },
+        sheets: { shelf: 1.97, pack: '40 sheets',   scale: [1, 2] },
+        wrap:   { shelf: 2.14, pack: '200 sq ft',   scale: [1, 2] },
+        turkey: { shelf: 3.77, pack: '11.85 oz',    scale: [13, 11.85], note: 'Roasted Turkey Breast & Stuffing' },
+        mac:    { shelf: 2.97, pack: '12 oz',       scale: [1, 1] },
+        army:   { shelf: 8.46, pack: '100 pieces',  scale: [1, 1], note: 'PERHAPSFIT, 100 pieces, 1.38 inch figures' }
       }
     }
   }

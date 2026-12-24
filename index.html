@@ -25,7 +25,7 @@
   <canvas id="snow" aria-hidden="true"></canvas>
   <nav class="bar" aria-label="Main">
     <a class="brand" href="#top" id="top">Home Alone Price Index</a>
-    <div class="links"><a href="#receipt">Receipt</a><a href="#paychecks">Paychecks</a><a href="#pizza">Pizza</a><a href="#sheet">Spreadsheet</a><a href="#method">Method</a></div>
+    <div class="links"><a href="#quantity">Quantities</a><a href="#receipt">Receipt</a><a href="#paychecks">Paychecks</a><a href="#pizza">Pizza</a><a href="#sheet">Spreadsheet</a><a href="#method">Method</a></div>
   </nav>
   <div class="hero-in">
     <h1>Kevin paid <span class="was">$19.83</span> for groceries. <span id="h-when">In 2025 the same cart cost</span> <span class="now" id="h-now">$42.54</span>.</h1>
@@ -43,10 +43,28 @@
 </div></div>
 
 <main>
+<section class="red" id="quantity">
+  <div class="wrap">
+    <h2 id="q-h">The stickers say Kevin's cart got cheaper. It got more expensive.</h2>
+    <p class="intro">Most stories about Kevin's groceries add up whatever is on the shelf. But packages keep changing size. I price the same quantity of the same brand every year. That is what makes this index different.</p>
+    <div class="versus" id="versus"></div>
+    <div class="tide"><div><h3>Same Tide price, less Tide</h3>
+    <p id="tide-say"></p></div>
+    <div class="jugs" id="jugs"></div></div>
+    <h3>What a smaller package hides</h3>
+    <p class="intro" id="hide-sub"></p>
+    <div class="hides" id="hides"></div>
+    <h3>Every package, every year</h3>
+    <p class="intro">Highlighted sizes changed from the year before. The last column is how I count each one.</p>
+    <div class="ledger" id="ledger" tabindex="0" role="region" aria-label="Package sizes by year"></div>
+    <p class="note">Toy army men are the exception. The set for sale changes from year to year, and so do the size and number of figures. The 2026 figures are 1.38 inches tall. I price one set each year and do not adjust it for piece count.</p>
+  </div>
+</section>
+
 <section class="pine" id="receipt">
   <div class="wrap">
     <h2>Pick a paint can, get a receipt</h2>
-    <p class="intro">Ten things went into Kevin's cart. I price the same ten each year, adjusted for package size.</p>
+    <p class="intro">Ten things went into Kevin's cart. I price the same ten each year, in the same quantities.</p>
     <div class="cans" id="cans" role="group" aria-label="Choose a year"></div>
     <div class="shop">
       <div class="paper" id="paper" aria-live="polite"></div>
@@ -80,33 +98,20 @@
   <div class="wrap">
     <figure>
       <h2 id="move-h"></h2>
-      <p class="sub">Percent change in size-adjusted price</p>
+      <p class="sub">Percent change in price for the same quantity</p>
       <div class="pick" id="pairs" role="group" aria-label="Choose years to compare"></div>
       <div class="move" id="move"></div>
-      <figcaption>Source: Home Alone Price Index, Walmart.com, Pullman, WA. Whole cart includes tax. The turkey dinner is a different product in 2025, scaled to 13 ounces.</figcaption>
+      <figcaption>Source: Home Alone Price Index, Walmart.com, Pullman, WA. Whole cart includes tax. Marie Callender's Honey Roasted Turkey Breast (13 oz) was replaced by Roasted Turkey Breast &amp; Stuffing (11.85 oz) in 2025, so I scale it to 13 ounces. Tropicana was No Pulp in 2023 and Some Pulp since. Toy army men are a different set each year.</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="red" id="shrink">
-  <div class="wrap">
-    <div class="tide"><div><h2>Three bottles of Tide, one price</h2>
-    <p class="intro">The big bottle cost $12.97 in 2023, 2024 and 2025. The bottle got smaller each time. That is shrinkflation, and it is why I adjust for size.</p></div>
-    <div class="jugs" id="jugs"></div></div>
-    <div class="facts">
-      <p><b>Juice shrank too.</b> Tropicana went from 52 to 46 fluid ounces in 2024.</p>
-      <p><b>Dinner got swapped.</b> In 2025 I priced a different turkey dinner, 11.85 ounces instead of 13, so I scale it up to match.</p>
-      <p><b>Some packs grew.</b> Dryer sheets and plastic wrap now come in twice the size Kevin bought, so I count half the price.</p>
-    </div>
   </div>
 </section>
 
 <section class="rose" id="pizza">
   <div class="wrap">
-    <h2>Ten pizzas really did get cheaper</h2>
-    <p class="intro">The McCallisters owed Little Nero's $122.50. I price ten large pizzas delivered from the Little Caesars nearest the house. Each pizza below is a month of median pay. The slice is what the order takes.</p>
+    <h2>Ten Little Caesars pizzas cost less than Little Nero's did</h2>
+    <p class="intro">The McCallisters owed Little Nero's $122.50 for ten pizzas. I price ten large Little Caesars pizzas delivered from the store nearest the house. Each pizza below is a month of median pay. The slice is what the order takes.</p>
     <div class="pies" id="pies"></div>
-    <p class="fine">Prices are before tip. The modern order is five pepperoni and five cheese, with delivery, fees and tax. No order was priced in 2024.</p>
+    <p class="fine">Prices are before tip. The modern order is five pepperoni and five cheese, with delivery, fees and tax. I have not priced a Little Caesars order for 2024 or 2026.</p>
   </div>
 </section>
 
@@ -125,8 +130,9 @@
     <div class="posts">
       <a href="https://www.mondayeconomist.com/p/home-alone-prices"><b>2023</b><span>The Real Price of Being Home Alone</span><small>With Jadrian Wooten, Monday Morning Economist</small></a>
       <a href="https://econchrisclarke.wordpress.com/2024/12/23/home-alone-price-index-2024/"><b>2024</b><span>Home Alone Price Index 2024</span><small>Read the post on my blog</small></a>
-      <a href="https://www.tiktok.com/@econchrisclarke/video/7587922452689292575"><b>2025</b><span>The most affordable Home Alone yet</span><small>Watch the video on TikTok</small></a>
+      <a href="https://www.youtube.com/watch?v=kOMKsIlXy_E"><b>2025</b><span>How Much Do Home Alone Groceries Cost Today?</span><small>Watch the video on YouTube</small></a>
     </div>
+    <div class="video" id="video"><button type="button" aria-label="Play the 2025 video, How Much Do Home Alone Groceries Cost Today?"><img src="img/video-2025.jpg" alt="" width="480" height="360" loading="lazy"><span>Play the 2025 video</span></button></div>
   </div>
 </section>
 </main>
@@ -136,7 +142,9 @@
     <div>
       <h2>How I build the cart</h2>
       <p>Prices come from Walmart.com with pickup set to my local store in Pullman, Washington. It is one store in one small town, so treat this as a fun example and not a national statistic.</p>
-      <p>When a package has changed size, I scale the price. A six-pack of toilet paper is counted at two thirds of its price, because Kevin bought four rolls. Orange juice is scaled to the 52 ounce bottle sold in 2023. Army men are priced by the set. The set had 50 pieces in 2023 and 100 since then.</p>
+      <p>When a package has changed size, I scale the price. A six-pack of Quilted Northern Ultra Plush is counted at two thirds of its price, because Kevin bought four rolls. Kevin's Tropicana was a half gallon, but I track the 52 ounce bottle sold in 2023. It was No Pulp in 2023, and I have used Some Pulp every year since.</p>
+      <p>Marie Callender's Honey Roasted Turkey Breast dinner was gone in 2025. Since then I use the Roasted Turkey Breast &amp; Stuffing dinner, which was the only turkey dinner in stock again in 2026.</p>
+      <p>Toy army men are priced by the set. The 2023 set had 50 pieces, and the sets since then have had 100. The 2026 figures are 1.38 inches tall, compared with 2 inches in 2025. Prices leave out shipping.</p>
       <p>Item links go to today's Walmart listing. The price you see depends on your store and the date, so it will not always match mine. They are plain links, and I earn nothing from them.</p>
       <p>The movie total includes tax and a $1 coupon. I use Illinois rates, 1% on groceries and 10% on everything else, and no coupon. Totals are added before rounding.</p>
       <p>My earlier posts listed the 2023 total as $42.78, because I rounded the Tide adjustment to two thirds. This site uses the exact 64/92, which makes it $43.19. The 2023 article with Jadrian Wooten used Meijer prices near Chicago and came to $43.78. This series uses Walmart in every year.</p>

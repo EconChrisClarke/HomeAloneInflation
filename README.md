@@ -10,8 +10,9 @@ In *Home Alone* (1990), Kevin buys ten things and pays $19.83. Every December I 
 | 2023 | $43.19 | 0.89% |
 | 2024 | $42.36 | 0.84% |
 | 2025 | $42.54 | 0.81% |
+| 2026 | $44.59 | 0.83% |
 
-Prices are from Walmart.com with pickup in Pullman, WA. They are adjusted for package size and include tax at Illinois rates.
+Prices are from Walmart.com with pickup in Pullman, WA, and include tax at Illinois rates. Every item is the same brand in the same quantity each year. Toy army men are the exception, because the set changes.
 
 ## Add a year
 
