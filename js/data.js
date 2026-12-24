@@ -1,0 +1,101 @@
+/* Home Alone Price Index: the one file to edit each December.
+
+   To add a year, fill in its `items` (and `pizza`, if you priced one).
+   A year stays marked "coming soon" until all ten shelf prices are in.
+   The site then works out every total, percent change and chart by itself.
+
+   shelf : price on the Walmart page, in dollars
+   pack  : what that price buys today, as text
+   scale : [a, b] multiplies the shelf price by a/b to match the size being
+           tracked. Use [1, 1] when no adjustment is needed.             */
+window.HOME_ALONE = {
+  tax: { grocery: 0.01, general: 0.10 },   // Illinois rates used since 2023
+
+  items: [
+    { id: 'milk',   name: 'Whole milk',             size: 'half gallon',    tax: 'grocery' },
+    { id: 'tp',     name: 'Quilted Northern',       size: '4 rolls',        tax: 'general' },
+    { id: 'bread',  name: 'Wonder Bread',           size: '1 loaf',         tax: 'grocery' },
+    { id: 'tide',   name: 'Tide detergent',         size: '64 fl oz',       tax: 'general' },
+    { id: 'oj',     name: 'Tropicana orange juice', size: '52 fl oz',       tax: 'grocery' },
+    { id: 'sheets', name: 'Snuggle dryer sheets',   size: '20 sheets',      tax: 'general' },
+    { id: 'wrap',   name: 'Plastic wrap',           size: '100 sq ft',      tax: 'general' },
+    { id: 'turkey', name: 'Turkey TV dinner',       size: '13 oz',          tax: 'grocery' },
+    { id: 'mac',    name: 'Mac & cheese dinner',    size: '12 oz',          tax: 'grocery' },
+    { id: 'army',   name: 'Toy army men',           size: '1 set',          tax: 'general' }
+  ],
+
+  /* weekly  : median usual weekly earnings, full-time, Q3 (FRED LES1252881500Q)
+     foodCpi : CPI food at home, November, not seasonally adjusted (CUUR0000SAF11)
+     cpi     : CPI all items, November, not seasonally adjusted (CPIAUCNS)      */
+  years: {
+    1990: {
+      movieTotal: 19.83, coupon: 1.00,
+      weekly: 412, foodCpi: 133.8, cpi: 133.8,
+      pizza: 122.50
+    },
+    2023: {
+      weekly: 1119, foodCpi: 303.224, cpi: 307.051,
+      pizza: 91.98,
+      items: {
+        milk:   { shelf: 2.40,  pack: 'half gallon', scale: [1, 1] },
+        tp:     { shelf: 6.98,  pack: '6 rolls',     scale: [2, 3] },
+        bread:  { shelf: 2.92,  pack: '1 loaf',      scale: [1, 1] },
+        tide:   { shelf: 12.97, pack: '92 fl oz',    scale: [2, 3] }, // 64/92, rounded to 2/3 in the 2023 write-up
+        oj:     { shelf: 3.94,  pack: '52 fl oz',    scale: [1, 1] },
+        sheets: { shelf: 1.97,  pack: '40 sheets',   scale: [1, 2] },
+        wrap:   { shelf: 1.97,  pack: '200 sq ft',   scale: [1, 2] },
+        turkey: { shelf: 3.48,  pack: '13 oz',       scale: [1, 1] },
+        mac:    { shelf: 3.27,  pack: '12 oz',       scale: [1, 1] },
+        army:   { shelf: 8.92,  pack: '50 pieces',   scale: [1, 1] }
+      }
+    },
+    2024: {
+      weekly: 1166, foodCpi: 307.972, cpi: 315.493,
+      pizza: null,
+      items: {
+        milk:   { shelf: 2.04,  pack: 'half gallon', scale: [1, 1] },
+        tp:     { shelf: 6.98,  pack: '6 rolls',     scale: [2, 3] },
+        bread:  { shelf: 2.92,  pack: '1 loaf',      scale: [1, 1] },
+        tide:   { shelf: 12.97, pack: '84 fl oz',    scale: [64, 84] },
+        oj:     { shelf: 3.96,  pack: '46 fl oz',    scale: [52, 46] },
+        sheets: { shelf: 1.97,  pack: '40 sheets',   scale: [1, 2] },
+        wrap:   { shelf: 1.97,  pack: '200 sq ft',   scale: [1, 2] },
+        turkey: { shelf: 3.48,  pack: '13 oz',       scale: [1, 1] },
+        mac:    { shelf: 2.97,  pack: '12 oz',       scale: [1, 1] },
+        army:   { shelf: 7.42,  pack: '100 pieces',  scale: [1, 1] }
+      }
+    },
+    2025: {
+      weekly: 1215, foodCpi: 313.954, cpi: 324.122,
+      pizza: 98.09,
+      items: {
+        milk:   { shelf: 1.92,  pack: 'half gallon', scale: [1, 1] },
+        tp:     { shelf: 6.98,  pack: '6 rolls',     scale: [2, 3] },
+        bread:  { shelf: 2.47,  pack: '1 loaf',      scale: [1, 1] },
+        tide:   { shelf: 12.97, pack: '80 fl oz',    scale: [64, 80] },
+        oj:     { shelf: 4.34,  pack: '46 fl oz',    scale: [52, 46] },
+        sheets: { shelf: 1.97,  pack: '40 sheets',   scale: [1, 2] },
+        wrap:   { shelf: 2.14,  pack: '200 sq ft',   scale: [1, 2] },
+        turkey: { shelf: 3.48,  pack: '11.85 oz',    scale: [13, 11.85] },
+        mac:    { shelf: 2.97,  pack: '12 oz',       scale: [1, 1] },
+        army:   { shelf: 6.82,  pack: '1 set',       scale: [1, 1] }
+      }
+    },
+    2026: {
+      weekly: 1239, foodCpi: 323.570, cpi: 336.040,
+      pizza: null,
+      items: {   // fill in shelf prices; check each pack size before trusting its scale
+        milk:   { shelf: null, pack: 'half gallon', scale: [1, 1] },
+        tp:     { shelf: null, pack: '6 rolls',     scale: [2, 3] },
+        bread:  { shelf: null, pack: '1 loaf',      scale: [1, 1] },
+        tide:   { shelf: null, pack: '80 fl oz',    scale: [64, 80] },
+        oj:     { shelf: null, pack: '46 fl oz',    scale: [52, 46] },
+        sheets: { shelf: null, pack: '40 sheets',   scale: [1, 2] },
+        wrap:   { shelf: null, pack: '200 sq ft',   scale: [1, 2] },
+        turkey: { shelf: null, pack: '11.85 oz',    scale: [13, 11.85] },
+        mac:    { shelf: null, pack: '12 oz',       scale: [1, 1] },
+        army:   { shelf: null, pack: '1 set',       scale: [1, 1] }
+      }
+    }
+  }
+};

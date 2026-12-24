@@ -1,1 +1,39 @@
-# HomeAloneInflation
+# Home Alone Price Index
+
+In *Home Alone* (1990), Kevin buys ten things and pays $19.83. Every December I price the same cart.
+
+**Live page:** https://econchrisclarke.github.io/HomeAloneInflation/
+
+| Year | Total | Percent of median monthly earnings |
+|---|---|---|
+| 1990 | $19.83 | 1.11% |
+| 2023 | $42.78 | 0.88% |
+| 2024 | $42.36 | 0.84% |
+| 2025 | $42.54 | 0.81% |
+
+Prices are from Walmart.com with pickup in Pullman, WA. They are adjusted for package size and include tax at Illinois rates.
+
+## Add a year
+
+Edit `js/data.js`. It is the only file with numbers in it.
+
+1. Find the year and replace each `shelf: null` with the price on Walmart.com.
+2. Check `pack` against the listing. If the size changed, update `pack` and `scale`. Example: an 80 oz bottle counted as 64 oz is `scale: [64, 80]`.
+3. Check `weekly`, `foodCpi` and `cpi` against FRED (`LES1252881500Q` Q3, `CUUR0000SAF11` November, `CPIAUCNS` November).
+4. Add `pizza` if you priced the ten-pizza order. Leave it `null` if not.
+
+The year appears on the page once all ten prices are in. Totals, headlines, charts and the CSV download update by themselves. Add that year's post or video to the "Every year so far" section of `index.html`, and update the table above.
+
+To start a new year, copy the last block in `js/data.js` and set the shelf prices to `null`.
+
+## Files
+
+- `index.html`, `css/style.css`: the page
+- `js/data.js`: prices, sizes and macro data
+- `js/site.js`: arithmetic and charts
+- `js/art.js`: the drawings, all original
+- `img/share.png`: preview image for social posts
+
+There is no build step. Open `index.html` in a browser to preview.
+
+A fan project for teaching economics. Not affiliated with the film or any brand named here.

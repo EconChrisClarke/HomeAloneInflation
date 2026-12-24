@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Alone Price Index</title>
+<meta name="description" content="What Kevin's grocery run in Home Alone would cost today, tracked every December by economist Chris Clarke.">
+<meta property="og:title" content="Home Alone Price Index">
+<meta property="og:description" content="Kevin paid $19.83 for groceries in 1990. Here is what the same cart costs today.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://econchrisclarke.github.io/HomeAloneInflation/">
+<meta property="og:image" content="https://econchrisclarke.github.io/HomeAloneInflation/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,700&family=Inter:wght@400;500;600;700&family=Jost:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#receipt">Skip to the receipt</a>
+
+<header class="hero">
+  <div id="lights" class="lights"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <nav class="bar" aria-label="Main">
+    <a class="brand" href="#top" id="top">Home Alone Price Index</a>
+    <div class="links"><a href="#receipt">Receipt</a><a href="#paychecks">Paychecks</a><a href="#pizza">Pizza</a><a href="#method">Method</a></div>
+  </nav>
+  <div class="hero-in">
+    <div class="hero-text">
+      <h1>Kevin paid <span class="was">$19.83</span> for groceries. <span id="h-when">In 2025 the same cart cost</span> <span class="now" id="h-now">$42.54</span>.</h1>
+      <p class="lede" id="h-lede">I refill the <i>Home Alone</i> shopping cart every December. The bill has more than doubled since 1990. The typical paycheck is 2.9 times what it was.</p>
+      <p class="acts"><a class="btn" href="#receipt">See the receipt</a><a class="btn ghost" href="#data">Get the data</a></p>
+      <p class="pending" id="pending" hidden></p>
+    </div>
+    <div class="house" id="house"></div>
+  </div>
+</header>
+
+<main>
+<section class="pine" id="receipt">
+  <div class="wrap">
+    <h2>Pick a paint can, get a receipt</h2>
+    <p class="intro">Ten things went into Kevin's cart. I price the same ten each year, adjusted for package size.</p>
+    <div class="cans" id="cans" role="group" aria-label="Choose a year"></div>
+    <div class="shop">
+      <div class="paper" id="paper" aria-live="polite"></div>
+      <div class="shelf">
+        <div class="goods" id="goods" role="group" aria-label="Choose an item"></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rose" id="paychecks">
+  <div class="wrap two">
+    <figure>
+      <h2 id="share-h">The most affordable Home Alone yet</h2>
+      <p class="sub">Kevin's groceries as a percent of median monthly earnings</p>
+      <div class="cols" id="share"></div>
+      <figcaption>Source: Home Alone Price Index; <a href="https://fred.stlouisfed.org/series/LES1252881500Q">BLS median usual weekly earnings, full-time workers, Q3</a> × 52/12. Data starts in 2023, so there is a gap after 1990.</figcaption>
+    </figure>
+    <figure>
+      <h2 id="since-h">Paychecks outran the cart</h2>
+      <p class="sub" id="since-sub"></p>
+      <div class="bars" id="since"></div>
+      <figcaption>Source: Home Alone Price Index; BLS <a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPI all items</a> and <a href="https://fred.stlouisfed.org/series/CUUR0000SAF11">CPI food at home</a>, November; median weekly earnings, Q3.</figcaption>
+    </figure>
+  </div>
+  <p class="wrap work" id="work"></p>
+</section>
+
+<section class="navy" id="movers">
+  <div class="wrap">
+    <figure>
+      <h2 id="move-h"></h2>
+      <p class="sub">Percent change in size-adjusted price</p>
+      <div class="pick" id="pairs" role="group" aria-label="Choose years to compare"></div>
+      <div class="move" id="move"></div>
+      <figcaption>Source: Home Alone Price Index, Walmart.com, Pullman, WA. Whole cart includes tax.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="red" id="shrink">
+  <div class="wrap">
+    <div class="tide"><div><h2>Three bottles of Tide, one price</h2>
+    <p class="intro">The big bottle cost $12.97 in 2023, 2024 and 2025. The bottle got smaller each time. That is shrinkflation, and it is why I adjust for size.</p></div>
+    <div class="jugs" id="jugs"></div></div>
+    <div class="facts">
+      <p><b>Juice shrank too.</b> Tropicana went from 52 to 46 fluid ounces in 2024.</p>
+      <p><b>So did dinner.</b> The turkey TV dinner went from 13 to 11.85 ounces in 2025.</p>
+      <p><b>Some packs grew.</b> Dryer sheets and plastic wrap now come in twice the size Kevin bought, so I count half the price.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rose" id="pizza">
+  <div class="wrap">
+    <h2>Ten pizzas really did get cheaper</h2>
+    <p class="intro">The McCallisters owed Little Nero's $122.50. I price ten large pizzas delivered from the Little Caesars nearest the house. Each pizza below is a month of median pay. The slice is what the order takes.</p>
+    <div class="pies" id="pies"></div>
+    <p class="fine">Prices are before tip. The modern order is five pepperoni and five cheese, with delivery, fees and tax. No order was priced in 2024.</p>
+  </div>
+</section>
+
+<section class="pine" id="years">
+  <div class="wrap">
+    <h2>Every year so far</h2>
+    <div class="posts">
+      <a href="https://www.mondayeconomist.com/p/home-alone-prices"><b>2023</b><span>The Real Price of Being Home Alone</span><small>With Jadrian Wooten, Monday Morning Economist</small></a>
+      <a href="https://econchrisclarke.wordpress.com/2024/12/23/home-alone-price-index-2024/"><b>2024</b><span>Home Alone Price Index 2024</span><small>Read the post on my blog</small></a>
+      <a href="https://www.tiktok.com/@econchrisclarke/video/7587922452689292575"><b>2025</b><span>The most affordable Home Alone yet</span><small>Watch the video on TikTok</small></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="night" id="method">
+  <div class="wrap two">
+    <div>
+      <h2>How I build the cart</h2>
+      <p>Prices come from Walmart.com with pickup set to my local store in Pullman, Washington. It is one store in one small town, so treat this as a fun example and not a national statistic.</p>
+      <p>When a package has changed size, I scale the price. A six-pack of toilet paper is counted at two thirds of its price, because Kevin bought four rolls. Orange juice is scaled to the 52 ounce bottle sold in 2023. Army men are priced by the set, and the sets change from year to year.</p>
+      <p>The movie total includes tax and a $1 coupon. I use Illinois rates, 1% on groceries and 10% on everything else, and no coupon. Totals are added before rounding.</p>
+      <p>The 2023 Tide price rounds 64/92 to two thirds. The 2023 article with Jadrian Wooten used Meijer prices near Chicago and came to $43.78. This series uses Walmart in every year.</p>
+    </div>
+    <div id="data">
+      <h2>Take the data</h2>
+      <p>Every shelf price, package size and adjustment is in one file. Teachers, please use it.</p>
+      <p class="acts"><button class="btn" id="csv" type="button">Download CSV</button><a class="btn ghost" href="https://github.com/EconChrisClarke/HomeAloneInflation">View on GitHub</a></p>
+      <a class="sig" href="https://www.tiktok.com/@econchrisclarke"><span id="logo"></span><span class="mark">ECON<br>CHRIS<br>CLARKE</span></a>
+      <p class="fine">A fan project for teaching economics. Not affiliated with the film, its studio, or any store or brand named here.</p>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
