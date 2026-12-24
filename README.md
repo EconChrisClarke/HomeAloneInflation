@@ -24,7 +24,7 @@ Edit `js/data.js`. It is the only file with numbers in it.
 4. Open each item's `url` and swap it if Walmart now sells the product on a different page.
 5. Add `pizza` if you priced the ten-pizza order. Leave it `null` if not.
 
-The year appears on the page once all ten prices are in. Totals, headlines, charts and the CSV download update by themselves. Add that year's post or video to the "Every year so far" section of `index.html`, and update the table above.
+The year appears on the page once all ten prices are in. Totals, headlines, charts and the CSV download update by themselves. Save that year's price screenshot as `img/prices-YEAR.webp` (1080 x 1404) so it shows in the gallery, and update the table above.
 
 To start a new year, copy the last block in `js/data.js` and set the shelf prices to `null`.
 
@@ -36,6 +36,8 @@ To start a new year, copy the last block in `js/data.js` and set the shelf price
 - `js/site.js`: arithmetic and charts
 - `js/sheet.js`: the spreadsheet on the page and its Excel download
 - `js/art.js`: the drawings, all original
+- `img/prices-YEAR.webp`: the price screenshots
+- `img/tide-measure.webp`: the Tide measurement, from the 2023 Monday Morning Economist post
 - `img/share.png`: preview image for social posts
 
 There is no build step. Open `index.html` in a browser to preview.

@@ -42,7 +42,7 @@ window.HOME_ALONE = {
      cpi     : CPI all items, November, not seasonally adjusted (CPIAUCNS)      */
   years: {
     1990: {
-      movieTotal: 19.83, coupon: 1.00,
+      movieTotal: 19.83,   // after the coupon; the film never says how much it was for
       weekly: 412, foodCpi: 133.8, cpi: 133.8,
       pizza: 122.50
     },
