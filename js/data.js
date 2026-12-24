@@ -76,9 +76,9 @@ window.HOME_ALONE = {
         oj:     { shelf: 4.34,  pack: '46 fl oz',    scale: [52, 46] },
         sheets: { shelf: 1.97,  pack: '40 sheets',   scale: [1, 2] },
         wrap:   { shelf: 2.14,  pack: '200 sq ft',   scale: [1, 2] },
-        turkey: { shelf: 3.48,  pack: '11.85 oz',    scale: [13, 11.85] },
+        turkey: { shelf: 3.48,  pack: '11.85 oz',    scale: [13, 11.85] }, // Turkey Breast & Stuffing; 2023-24 was Honey Roasted Turkey Breast
         mac:    { shelf: 2.97,  pack: '12 oz',       scale: [1, 1] },
-        army:   { shelf: 6.82,  pack: '1 set',       scale: [1, 1] }
+        army:   { shelf: 6.82,  pack: '100 pieces',  scale: [1, 1] }
       }
     },
     2026: {
@@ -94,7 +94,7 @@ window.HOME_ALONE = {
         wrap:   { shelf: null, pack: '200 sq ft',   scale: [1, 2] },
         turkey: { shelf: null, pack: '11.85 oz',    scale: [13, 11.85] },
         mac:    { shelf: null, pack: '12 oz',       scale: [1, 1] },
-        army:   { shelf: null, pack: '1 set',       scale: [1, 1] }
+        army:   { shelf: null, pack: '100 pieces',  scale: [1, 1] }
       }
     }
   }

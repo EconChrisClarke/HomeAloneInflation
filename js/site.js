@@ -29,7 +29,7 @@
   if (waiting.length) { $('pending').hidden = false; $('pending').textContent = `${waiting[0]} prices are coming soon. Kevin is still in line.`; }
 
   // ---- receipt ----
-  const canColors = [C.navy, C.red, C.plum, C.amber.replace('E8A33D', 'B06F12'), '#2E8B7A'];
+  const canColors = ['#B06F12', '#008947', '#A60F2D', '#00357A', C.plum]; // 2023-2025 match the Canva banners
   $('cans').innerHTML = all.map((y, i) => `<button class="can" type="button" data-y="${y}" ${ready(y) ? '' : 'disabled'} aria-pressed="${y === year}" aria-label="${y}, ${ready(y) ? usd(total(y)) : 'coming soon'}">${A.can(y, ready(y) ? usd(total(y)) : 'soon', canColors[i % canColors.length])}</button>`).join('');
   $('cans').addEventListener('click', e => {
     const b = e.target.closest('.can'); if (!b) return;
