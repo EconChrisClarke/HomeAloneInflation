@@ -35,7 +35,7 @@ window.CHART = (root, art, D, total, done) => {
       ${ticks.slice(1).map(v => `<path d="M${m.l} ${Y(v)}H${X(last)}" stroke="#fff" opacity=".16"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" class="ax">${v}</text>`).join('')}
       <g class="hs" transform="translate(${hx} ${base0 - hw * 372 / 640}) scale(${hw / 640})">${art}</g>
       <rect x="${-2000}" y="${base0}" width="${W + 4000}" height="${m.b + 2}" fill="#fff"/>
-      ${xt.map(y => `<text x="${X(y)}" y="${base0 + 30}" text-anchor="${y === base ? 'start' : 'middle'}" class="yr">${y}</text>`).join('')}
+      ${xt.map(y => `<text x="${X(y)}" y="${base0 + 30}" text-anchor="middle" class="yr">${y}</text>`).join('')}
       <g fill="none" stroke-linejoin="round" stroke-linecap="round">
         ${S.slice(0, 2).map(s => `<path class="ln" pathLength="1" d="${path(s.pts)}" stroke="${s.color}" stroke-width="${small ? 3 : 4}"/>`).join('')}
         ${second ? `<path d="${path([first, second])}" stroke="${cart.color}" stroke-width="${small ? 3 : 4}" stroke-dasharray="1 ${small ? 8 : 10}"/>` : ''}
