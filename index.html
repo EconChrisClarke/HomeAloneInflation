@@ -28,15 +28,19 @@
     <div class="links"><a href="#receipt">Receipt</a><a href="#paychecks">Paychecks</a><a href="#pizza">Pizza</a><a href="#sheet">Spreadsheet</a><a href="#method">Method</a></div>
   </nav>
   <div class="hero-in">
-    <div class="hero-text">
-      <h1>Kevin paid <span class="was">$19.83</span> for groceries. <span id="h-when">In 2025 the same cart cost</span> <span class="now" id="h-now">$42.54</span>.</h1>
-      <p class="lede" id="h-lede">I refill the <i>Home Alone</i> shopping cart every December. The bill has more than doubled since 1990. The typical paycheck is 2.9 times what it was.</p>
-      <p class="acts"><a class="btn" href="#receipt">See the receipt</a><a class="btn ghost" href="#sheet">Check my math</a></p>
-      <p class="pending" id="pending" hidden></p>
-    </div>
-    <div class="house" id="house"></div>
+    <h1>Kevin paid <span class="was">$19.83</span> for groceries. <span id="h-when">In 2025 the same cart cost</span> <span class="now" id="h-now">$42.54</span>.</h1>
   </div>
+  <figure class="star" id="chart">
+    <div class="star-head"><h2 id="star-h">Kevin's cart rose less than groceries, and paychecks beat both</h2>
+    <p>Index, 1990 = 100. The dotted stretch has no cart prices, so it only connects the movie to 2023.</p></div>
+    <div class="plot" id="star"></div>
+  </figure>
 </header>
+<div class="under"><div class="wrap">
+  <p class="lede" id="h-lede">I refill the <i>Home Alone</i> shopping cart every December. The bill has more than doubled since 1990. The typical paycheck is 2.9 times what it was.</p>
+  <p class="src">Source: Home Alone Price Index; BLS <a href="https://fred.stlouisfed.org/series/CUUR0000SAF11">CPI food at home</a>, November; BLS <a href="https://fred.stlouisfed.org/series/LES1252881500Q">median usual weekly earnings</a>, full-time workers, Q3. Wages are not adjusted for inflation.</p>
+  <p class="pending" id="pending" hidden></p>
+</div></div>
 
 <main>
 <section class="pine" id="receipt">
@@ -135,7 +139,7 @@
       <p>When a package has changed size, I scale the price. A six-pack of toilet paper is counted at two thirds of its price, because Kevin bought four rolls. Orange juice is scaled to the 52 ounce bottle sold in 2023. Army men are priced by the set. The set had 50 pieces in 2023 and 100 since then.</p>
       <p>Item links go to today's Walmart listing. The price you see depends on your store and the date, so it will not always match mine. They are plain links, and I earn nothing from them.</p>
       <p>The movie total includes tax and a $1 coupon. I use Illinois rates, 1% on groceries and 10% on everything else, and no coupon. Totals are added before rounding.</p>
-      <p>The 2023 Tide price rounds 64/92 to two thirds. The 2023 article with Jadrian Wooten used Meijer prices near Chicago and came to $43.78. This series uses Walmart in every year.</p>
+      <p>My earlier posts listed the 2023 total as $42.78, because I rounded the Tide adjustment to two thirds. This site uses the exact 64/92, which makes it $43.19. The 2023 article with Jadrian Wooten used Meijer prices near Chicago and came to $43.78. This series uses Walmart in every year.</p>
     </div>
     <div id="data">
       <h2>Take the data</h2>
@@ -148,6 +152,7 @@
 </footer>
 <script src="js/data.js"></script>
 <script src="js/art.js"></script>
+<script src="js/chart.js"></script>
 <script src="js/sheet.js"></script>
 <script src="js/site.js"></script>
 </body>

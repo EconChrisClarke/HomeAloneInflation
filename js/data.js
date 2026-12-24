@@ -25,6 +25,26 @@ window.HOME_ALONE = {
     { id: 'army',   name: 'Toy army men',           size: '1 set',          tax: 'general', url: 'https://www.walmart.com/ip/18359070866' }
   ],
 
+  /* The years between the movie and the first modern cart: [weekly, foodCpi], see the series below. */
+  history: {
+    1991: [427, 135], 1992: [443, 137], 1993: [461, 141.2], 1994: [467, 145.1],
+    1995: [484, 149.5], 1996: [493, 157.2], 1997: [504, 159.1], 1998: [525, 162.5],
+    1999: [551, 165.1], 2000: [579, 168.8], 2001: [601, 174.7], 2002: [608, 175.5],
+    2003: [621, 182.4], 2004: [635, 188.1], 2005: [651, 191], 2006: [678, 194.3],
+    2007: [698, 204.745], 2008: [724, 219.086], 2009: [742, 212.816], 2010: [746, 216.538],
+    2011: [760, 229.38], 2012: [766, 232.295], 2013: [779, 233.639], 2014: [798, 241.576],
+    2015: [809, 242.24], 2016: [834, 236.93], 2017: [864, 238.403], 2018: [891, 239.352],
+    2019: [921, 241.726], 2020: [995, 250.407], 2021: [1002, 266.384], 2022: [1071, 298.284]
+  },
+
+  /* Source pages, linked from the spreadsheet. */
+  links: {
+    weekly: 'https://fred.stlouisfed.org/series/LES1252881500Q',
+    cpi: 'https://fred.stlouisfed.org/series/CPIAUCNS',
+    foodCpi: 'https://fred.stlouisfed.org/series/CUUR0000SAF11',
+    pizza: 'https://littlecaesars.com/en-us/'
+  },
+
   /* weekly  : median usual weekly earnings, full-time, Q3 (FRED LES1252881500Q)
      foodCpi : CPI food at home, November, not seasonally adjusted (CUUR0000SAF11)
      cpi     : CPI all items, November, not seasonally adjusted (CPIAUCNS)      */
@@ -41,7 +61,7 @@ window.HOME_ALONE = {
         milk:   { shelf: 2.40,  pack: 'half gallon', scale: [1, 1] },
         tp:     { shelf: 6.98,  pack: '6 rolls',     scale: [2, 3] },
         bread:  { shelf: 2.92,  pack: '20 oz loaf',  scale: [1, 1] },
-        tide:   { shelf: 12.97, pack: '92 fl oz',    scale: [2, 3] }, // 64/92, rounded to 2/3 in the 2023 write-up
+        tide:   { shelf: 12.97, pack: '92 fl oz',    scale: [64, 92] },
         oj:     { shelf: 3.94,  pack: '52 fl oz',    scale: [1, 1] },
         sheets: { shelf: 1.97,  pack: '40 sheets',   scale: [1, 2] },
         wrap:   { shelf: 1.97,  pack: '200 sq ft',   scale: [1, 2] },

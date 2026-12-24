@@ -20,13 +20,17 @@
   let year = last, picked = 'tide';
 
   // ---- hero ----
-  $('lights').innerHTML = A.lights(); $('house').innerHTML = A.house(); $('logo').innerHTML = A.logo;
+  $('lights').innerHTML = A.lights(); $('logo').innerHTML = A.logo;
   $('h-now').textContent = usd(total(last));
   $('h-when').textContent = `${waiting.some(y => y > last) ? `In ${last}` : 'Today'} the same cart ${waiting.some(y => y > last) ? 'cost' : 'costs'}`;
   const times = n => n < 1.95 ? `is ${n.toFixed(1)} times what it was in` : n < 2.05 ? 'has doubled since' : n < 2.5 ? 'has more than doubled since' : `is ${n.toFixed(1)} times what it was in`;
   const payX = D.years[last].weekly / D.years[base].weekly, billX = total(last) / total(base);
   $('h-lede').innerHTML = `I refill the <i>Home Alone</i> shopping cart every December. The bill ${times(billX)} ${base}. The typical paycheck is ${payX.toFixed(1)} times what it was.`;
   if (waiting.length) { $('pending').hidden = false; $('pending').textContent = `${waiting[0]} prices are coming soon. Kevin is still in line.`; }
+
+  // ---- the line chart ----
+  const lines = CHART($('star'), A.house().replace(/^<svg[^>]*>|<\/svg>$/g, ''), D, total, done).map(s => s.pts.at(-1)[1]);
+  if (!(lines[0] > lines[1] && lines[1] > lines[2])) $('star-h').textContent = "Paychecks, groceries and Kevin's cart since " + base;
 
   // ---- receipt ----
   const canColors = ['#B06F12', '#008947', '#A60F2D', '#00357A', C.plum]; // 2023-2025 match the Canva banners

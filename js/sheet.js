@@ -18,24 +18,31 @@ window.SHEET = (() => {
       return { name: String(y), rows };
     });
     // every year side by side
-    const base = done[0], rows = [[t('Size-adjusted prices', 'h'), ...done.map(y => t(String(y), 'h')), t("Today's listing", 'h')]];
+    const base = done[0], rows = [[t('Size-adjusted prices', 'h'), ...done.map(y => t(String(y), 'h')), t('Links', 'h')]];
     const across = (label, fn, k = 't') => rows.push([t(label, k), ...done.map((y, c) => fn(y, L(c + 1), D.years[y])), t('')]);
-    D.items.forEach((i, r) => { across(`${i.name}, ${i.size}`, y => D.years[y].items ? m(calc.adj(y, i.id), `'${y}'!F${r + 2}`) : t('not shown')); rows.at(-1)[done.length + 1] = { v: 'Walmart.com', url: i.url, k: 't' }; });
+    const link = url => { rows.at(-1)[done.length + 1] = { v: url, url, k: 't' }; };
+    D.items.forEach((i, r) => { across(`${i.name}, ${i.size}`, y => D.years[y].items ? m(calc.adj(y, i.id), `'${y}'!F${r + 2}`) : t('')); link(i.url); });
     across('Total with tax', y => D.years[y].items ? { ...m(calc.total(y), `'${y}'!F${T}`), k: 'mb' } : { ...m(calc.total(y)), k: 'mb' }, 'b');            // row N+2
     across(`Multiple of ${base}`, (y, c) => n(calc.total(y) / calc.total(base), `${c}${S}/$B$${S}`));
-    across('Median weekly earnings, Q3', (y, c, Y) => m(Y.weekly));
+    across('Median weekly earnings, Q3', (y, c, Y) => m(Y.weekly)); link(D.links.weekly);
     across('Cart as share of monthly earnings', (y, c) => n(calc.share(y) / 100, `${c}${S}/(${c}${S + 2}*52/12)`, 'p2'));
-    across('CPI, all items, November', (y, c, Y) => n(Y.cpi, null, 'n3')); across('CPI, food at home, November', (y, c, Y) => n(Y.foodCpi, null, 'n3'));
-    across('Ten pizzas', (y, c, Y) => Y.pizza ? m(Y.pizza) : t('not priced'));
+    across('CPI, all items, November', (y, c, Y) => n(Y.cpi, null, 'n3')); link(D.links.cpi);
+    across('CPI, food at home, November', (y, c, Y) => n(Y.foodCpi, null, 'n3')); link(D.links.foodCpi);
+    across('Ten pizzas', (y, c, Y) => Y.pizza ? m(Y.pizza) : t('not priced')); link(D.links.pizza);
     across('Pizzas as share of monthly earnings', (y, c, Y) => Y.pizza ? n(Y.pizza / calc.monthly(y), `${c}${S + 6}/(${c}${S + 2}*52/12)`, 'p2') : t(''));
-    return [{ name: 'All years', rows }, ...tabs.reverse()];
+    // the numbers behind the line chart
+    const src = { ...D.history }; done.forEach(y => { src[y] = [D.years[y].weekly, D.years[y].foodCpi]; });
+    const ch = [['Year', 'Weekly earnings', 'CPI food at home', 'Cart total', 'Wages index', 'Grocery CPI index', 'Cart index'].map(h => t(h, 'h'))], col = y => L(done.indexOf(y) + 1);
+    Object.keys(src).map(Number).sort((a, b) => a - b).forEach((y, i) => { const R = i + 2, [w, f] = src[y], has = done.includes(y), i0 = (v, c) => n(v, `100*${c}${R}/${c}$2`, 'n1');
+      ch.push([t(String(y)), m(w), n(f, null, 'n3'), has ? m(calc.total(y), `'All years'!${col(y)}${S}`) : t(''), i0(100 * w / src[base][0], 'B'), i0(100 * f / src[base][1], 'C'), has ? i0(100 * calc.total(y) / calc.total(base), 'D') : t('')]); });
+    return [{ name: 'All years', rows }, ...tabs.reverse(), { name: 'Line chart', rows: ch }];
   }
 
-  const show = c => c.v === '' ? '' : ({ m: v => '$' + (Math.round(v * 100 + 1e-6) / 100).toFixed(2), mb: v => '$' + (Math.round(v * 100 + 1e-6) / 100).toFixed(2), n: v => String(+v.toFixed(4)), n3: v => v.toFixed(3), p: v => Math.round(v * 100) + '%', p2: v => (v * 100).toFixed(2) + '%' }[c.k] || String)(c.v);
+  const show = c => c.v === '' ? '' : ({ m: v => '$' + (Math.round(v * 100 + 1e-6) / 100).toFixed(2), mb: v => '$' + (Math.round(v * 100 + 1e-6) / 100).toFixed(2), n: v => String(+v.toFixed(4)), n3: v => v.toFixed(3), n1: v => v.toFixed(1), p: v => Math.round(v * 100) + '%', p2: v => (v * 100).toFixed(2) + '%' }[c.k] || String)(c.v);
 
   // ---- a small .xlsx writer: plain XML parts in an uncompressed zip ----
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const STYLE = { t: 0, h: 1, b: 2, m: 3, mb: 4, n: 5, n3: 6, p: 7, p2: 8, a: 9 };
+  const STYLE = { t: 0, h: 1, b: 2, m: 3, mb: 4, n: 5, n3: 6, p: 7, p2: 8, a: 9, n1: 10 };
   function xlsx(tabs) {
     const NS = 'http://schemas.openxmlformats.org/', head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', main = `xmlns="${NS}spreadsheetml/2006/main"`;
     const cell = (c, r, i) => { const ref = L(i) + (r + 1), s = c.url ? STYLE.a : STYLE[c.k];
@@ -47,9 +54,9 @@ window.SHEET = (() => {
       '_rels/.rels': `${head}<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
       'xl/workbook.xml': `${head}<workbook ${main} xmlns:r="${NS}officeDocument/2006/relationships"><sheets>${tabs.map((s, i) => `<sheet name="${esc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`,
       'xl/_rels/workbook.xml.rels': `${head}<Relationships xmlns="${NS}package/2006/relationships">${tabs.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId99" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
-      'xl/styles.xml': `${head}<styleSheet ${main}><numFmts count="3"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00"/><numFmt numFmtId="165" formatCode="0.000"/><numFmt numFmtId="166" formatCode="0.0000"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><u/><sz val="11"/><color rgb="FFC71E1D"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F5C46"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="10">${[[0, 0, 0], [0, 1, 2], [0, 2, 0], [164, 0, 0], [164, 2, 0], [166, 0, 0], [165, 0, 0], [9, 0, 0], [10, 0, 0], [0, 3, 0]].map(([nf, fo, fi]) => `<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`
+      'xl/styles.xml': `${head}<styleSheet ${main}><numFmts count="4"><numFmt numFmtId="167" formatCode="0.0"/><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00"/><numFmt numFmtId="165" formatCode="0.000"/><numFmt numFmtId="166" formatCode="0.0000"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><u/><sz val="11"/><color rgb="FFC71E1D"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F5C46"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="11">${[[0, 0, 0], [0, 1, 2], [0, 2, 0], [164, 0, 0], [164, 2, 0], [166, 0, 0], [165, 0, 0], [9, 0, 0], [10, 0, 0], [0, 3, 0], [167, 0, 0]].map(([nf, fo, fi]) => `<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`
     };
-    tabs.forEach((s, i) => { files[`xl/worksheets/sheet${i + 1}.xml`] = `${head}<worksheet ${main}><sheetViews><sheetView workbookViewId="0"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="36" customWidth="1"/><col min="2" max="9" width="16" customWidth="1"/></cols><sheetData>${s.rows.map((r, y) => `<row r="${y + 1}">${r.map((c, x) => cell(c, y, x)).join('')}</row>`).join('')}</sheetData></worksheet>`; });
+    tabs.forEach((s, i) => { files[`xl/worksheets/sheet${i + 1}.xml`] = `${head}<worksheet ${main}><sheetViews><sheetView workbookViewId="0"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="36" customWidth="1"/>${s.rows[0].map((c, x) => x ? `<col min="${x + 1}" max="${x + 1}" width="${c.v === 'Links' ? 52 : 18}" customWidth="1"/>` : '').join('')}</cols><sheetData>${s.rows.map((r, y) => `<row r="${y + 1}">${r.map((c, x) => cell(c, y, x)).join('')}</row>`).join('')}</sheetData></worksheet>`; });
     return zip(files);
   }
   function zip(files) {
@@ -71,13 +78,13 @@ window.SHEET = (() => {
     root.innerHTML = `<div class="sh-tabs" role="group" aria-label="Choose a sheet">${tabs.map((s, i) => `<button type="button" data-t="${i}">${s.name}</button>`).join('')}</div><div class="sh-bar"><b></b><output></output><label><input type="checkbox"> Show formulas</label></div><div class="sh-scroll" tabindex="0" role="region" aria-label="Spreadsheet"></div>`;
     const box = root.querySelector('.sh-scroll'), [ref, out] = [root.querySelector('.sh-bar b'), root.querySelector('output')];
     const draw = () => {
-      const { rows } = tabs[on];
+      const { rows } = tabs[on]; box.classList.toggle('long', rows.length > 25);
       root.querySelectorAll('[data-t]').forEach((b, i) => b.setAttribute('aria-pressed', i === on));
       box.innerHTML = `<table><thead><tr><th></th>${rows[0].map((_, i) => `<th>${L(i)}</th>`).join('')}</tr></thead><tbody>${rows.map((r, y) => `<tr><th>${y + 1}</th>${r.map((c, x) => `<td data-r="${y}" data-c="${x}" class="k-${c.k}${typeof c.v === 'number' ? ' num' : ''}${c.f ? ' calc' : ''}${sel && sel[0] === y && sel[1] === x ? ' sel' : ''}">${c.url ? `<a href="${c.url}" target="_blank" rel="noopener">${c.v}</a>` : formulas && c.f ? '=' + c.f : show(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
       const c = sel && rows[sel[0]]?.[sel[1]];
       ref.textContent = c ? L(sel[1]) + (sel[0] + 1) : ''; out.textContent = !c ? 'Click any cell to see how it is calculated' : c.f ? `=${c.f}` : c.v === '' ? '' : show(c);
     };
-    const start = () => { const y = tabs[on].rows.findIndex(r => r[0].k === 'b'); sel = [y, tabs[on].name === 'All years' ? tabs[on].rows[0].length - 2 : 5]; };
+    const start = () => { const y = tabs[on].rows.findIndex(r => r[0].k === 'b'); sel = y < 0 ? [tabs[on].rows.length - 1, 6] : [y, tabs[on].name === 'All years' ? tabs[on].rows[0].length - 2 : 5]; };
     root.addEventListener('click', e => { const b = e.target.closest('[data-t]'), d = e.target.closest('td'); if (b) { on = +b.dataset.t; start(); draw(); box.scrollLeft = 0; } else if (d && !e.target.closest('a')) { sel = [+d.dataset.r, +d.dataset.c]; draw(); } });
     root.querySelector('input').addEventListener('change', e => { formulas = e.target.checked; draw(); });
     on = Math.min(1, tabs.length - 1); start(); draw();
