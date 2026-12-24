@@ -23,8 +23,6 @@ Edit `js/data.js`. It is the only file with numbers in it.
 4. Open each item's `url` and swap it if Walmart now sells the product on a different page.
 5. Add `pizza` if you priced the ten-pizza order. Leave it `null` if not.
 
-Wages and CPI for the years without a cart (1991 to 2022) are in `history`. They feed the line chart.
-
 The year appears on the page once all ten prices are in. Totals, headlines, charts and the CSV download update by themselves. Add that year's post or video to the "Every year so far" section of `index.html`, and update the table above.
 
 To start a new year, copy the last block in `js/data.js` and set the shelf prices to `null`.
@@ -33,7 +31,7 @@ To start a new year, copy the last block in `js/data.js` and set the shelf price
 
 - `index.html`, `css/style.css`: the page
 - `js/data.js`: prices, sizes and macro data
-- `js/chart.js`: the line chart at the top
+- `js/chart.js`: the annual inflation chart at the top
 - `js/site.js`: arithmetic and charts
 - `js/sheet.js`: the spreadsheet on the page and its Excel download
 - `js/art.js`: the drawings, all original

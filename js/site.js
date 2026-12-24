@@ -24,13 +24,20 @@
   $('h-now').textContent = usd(total(last));
   $('h-when').textContent = `${waiting.some(y => y > last) ? `In ${last}` : 'Today'} the same cart ${waiting.some(y => y > last) ? 'cost' : 'costs'}`;
   const times = n => n < 1.95 ? `is ${n.toFixed(1)} times what it was in` : n < 2.05 ? 'has doubled since' : n < 2.5 ? 'has more than doubled since' : `is ${n.toFixed(1)} times what it was in`;
-  const payX = D.years[last].weekly / D.years[base].weekly, billX = total(last) / total(base);
-  $('h-lede').innerHTML = `I refill the <i>Home Alone</i> shopping cart every December. The bill ${times(billX)} ${base}. The typical paycheck is ${payX.toFixed(1)} times what it was.`;
-  if (waiting.length) { $('pending').hidden = false; $('pending').textContent = `${waiting[0]} prices are coming soon. Kevin is still in line.`; }
+  const billX = total(last) / total(base);
+  $('h-lede').innerHTML = `I refill the <i>Home Alone</i> shopping cart every December. The bill ${times(billX)} ${base}.`;
+  if (waiting.length) { $('pending').hidden = false; $('pending').textContent = `${waiting[0]} cart prices are coming soon. Kevin is still in line.`; }
 
-  // ---- the line chart ----
-  const lines = CHART($('star'), A.house().replace(/^<svg[^>]*>|<\/svg>$/g, ''), D, total, done).map(s => s.pts.at(-1)[1]);
-  if (!(lines[0] > lines[1] && lines[1] > lines[2])) $('star-h').textContent = "Paychecks, groceries and Kevin's cart since " + base;
+  // ---- the opening chart: annual inflation ----
+  const food = { ...D.priorFoodCpi }; all.filter(y => D.years[y].foodCpi).forEach(y => { food[y] = D.years[y].foodCpi; });
+  const rates = {
+    cpi: all.filter(y => food[y] && food[y - 1]).map(y => [y, 100 * (food[y] / food[y - 1] - 1)]),
+    cart: priced.filter(y => priced.includes(y - 1)).map(y => [y, 100 * (total(y) / total(y - 1) - 1)])
+  };
+  const went = v => Math.abs(v) < .05 ? 'did not change' : `${v > 0 ? 'rose' : 'fell'} ${Math.abs(v).toFixed(1)}%`;
+  const [cy, cartRate] = rates.cart.at(-1), gv = rates.cpi.find(p => p[0] === cy)[1];
+  $('star-h').textContent = `Grocery prices ${went(gv)} in ${cy}. Kevin's cart ${went(cartRate)}.`;
+  CHART($('star'), A.house().replace(/^<svg[^>]*>|<\/svg>$/g, ''), rates);
 
   // ---- receipt ----
   const canColors = ['#B06F12', '#008947', '#A60F2D', '#00357A', C.plum]; // 2023-2025 match the Canva banners
