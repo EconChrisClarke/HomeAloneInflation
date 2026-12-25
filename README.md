@@ -20,7 +20,7 @@ Edit `js/data.js`. It is the only file with numbers in it.
 
 1. Find the year and replace each `shelf: null` with the price on Walmart.com.
 2. Check `pack` against the listing. If the size changed, update `pack` and `scale`. Example: an 80 oz bottle counted as 64 oz is `scale: [64, 80]`.
-3. Check `weekly`, `foodCpi` and `cpi` against FRED (`LES1252881500Q` Q3, `CUUR0000SAF11` November, `CPIAUCNS` November).
+3. Check `weekly`, `foodCpi` and `cpi` against FRED (`LES1252881500Q` Q3, `CUUR0000SAF11` November, `CPIAUCNS` November), and add the same three to `history`.
 4. Open each item's `url` and swap it if Walmart now sells the product on a different page.
 5. Add `pizza` if you priced the ten-pizza order. Leave it `null` if not. Save the order screenshot as `img/pizza-YEAR.webp`.
 
@@ -32,7 +32,7 @@ To start a new year, copy the last block in `js/data.js` and set the shelf price
 
 - `index.html`, `css/style.css`: the page
 - `js/data.js`: prices, sizes and macro data
-- `js/chart.js`: the annual inflation chart at the top
+- `js/chart.js`: the line charts
 - `js/site.js`: arithmetic and charts
 - `js/sheet.js`: the spreadsheet on the page and its Excel download
 - `js/art.js`: the drawings, all original

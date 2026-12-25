@@ -1,4 +1,4 @@
-/* The opening chart: annual inflation, grocery CPI against Kevin's cart.
+/* The second chart: annual inflation, grocery CPI against Kevin's cart.
    The bottom of the plot is the snow. The house stands under the first year,
    where the cart has no rate because there is no earlier cart to compare.    */
 window.CHART = (root, art, rates) => {
@@ -37,30 +37,65 @@ window.CHART = (root, art, rates) => {
   addEventListener('resize', () => { if (root.clientWidth !== w) { w = root.clientWidth; draw(); } });
 };
 
-/* The pizza chart: median monthly pay against ten pizzas, both as percent change
-   since the first year. The first gap is shortened and dashed; later years are to scale. */
-window.PIZZA = (root, rows) => {
-  const RED = '#C71E1D', PINE = '#1F5C46', first = rows[0], last = rows.at(-1), next = rows[1];
-  const ch = (r, k) => 100 * (r[k] / first[k] - 1), money = (v, d) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-  const pie = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#F6C667" stroke="#B86F28" stroke-width="${r * .22}"/>${[[-.35, -.3], [.35, -.2], [0, .4]].map(([a, b]) => `<circle cx="${x + a * r}" cy="${y + b * r}" r="${r * .2}" fill="${RED}"/>`).join('')}`;
+/* Shared by the charts that jump from 1990 to 2023: the first gap is shortened and
+   dashed, and the years after it are to scale. */
+window.LEAP = (years, l, span, jump) => y => l + span * (y === years[0] ? 0 : jump + (1 - jump) * (y - years[1]) / (years.at(-1) - years[1]));
+
+/* The opening chart: what the cart costs each year, in dollars. The ground is $0. */
+window.BASKET = (root, art, rows) => {
+  const LINE = '#FF7468', years = rows.map(r => r[0]), z = rows.length - 1, usd = v => '$' + v.toFixed(2);
   function draw() {
-    const W = root.clientWidth, small = W < 640, H = small ? 470 : 540, m = { l: small ? 42 : 110, r: small ? 38 : 100, t: small ? 74 : 70, b: small ? 104 : 128 };
-    const span = W - m.l - m.r, jump = small ? .3 : .34, unit = (1 - jump) / (last.year - next.year), X = r => m.l + span * (r === first ? 0 : jump + unit * (r.year - next.year));
-    const top = Math.max(...rows.map(r => ch(r, 'pay'))), bot = Math.min(...rows.map(r => ch(r, 'pizza'))), floor = H - m.b, lo = bot - (small ? 56 : 62), Y = v => floor - (v - lo) / (top - lo) * (floor - m.t);
-    const line = (k, c) => `<path d="M${X(first)} ${Y(0)}L${X(next)} ${Y(ch(next, k))}" stroke="${c}" stroke-width="${small ? 3 : 5}" stroke-dasharray="${small ? '3 8' : '4 12'}" stroke-linecap="round" fill="none"/><path d="M${rows.slice(1).map(r => `${X(r)} ${Y(ch(r, k))}`).join('L')}" stroke="${c}" stroke-width="${small ? 4 : 6}" stroke-linejoin="round" stroke-linecap="round" fill="none"/>`;
-    const grid = []; for (let v = 0; v <= top; v += 100) grid.push(v);
-    const say = rows.map(r => `${r.year}: monthly pay ${money(r.pay, 0)}, ten pizzas ${money(r.pizza, 2)}, ${(100 * r.pizza / r.pay).toFixed(2)}% of a month's pay`).join('; ');
-    root.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart. ${say}.">
-      ${grid.map(v => `<path d="M0 ${Y(v)}H${W}" stroke="#B9A2A6" opacity="${v ? .45 : 1}" stroke-width="${v ? 1 : 2}"/><text x="0" y="${Y(v) - 7}" class="pax">${v ? '+' + v + '%' : '0%'}</text>`).join('')}
-      <rect x="0" y="${floor}" width="${W}" height="${m.b}" rx="14" fill="#fff"/>
-      ${rows.map(r => `<path d="M${X(r)} ${Y(ch(r, 'pay'))}V${floor}" stroke="#B9A2A6" stroke-dasharray="2 5"/>`).join('')}
-      ${line('pay', PINE)}${line('pizza', RED)}
-      ${rows.map(r => { const x = X(r), a = Y(ch(r, 'pay')), b = Y(ch(r, 'pizza')), R = small ? 12 : 18;
-        return `${r === first ? '' : `<circle cx="${x}" cy="${a}" r="${small ? 6 : 9}" fill="${PINE}" stroke="#FFF1F2" stroke-width="3"/>`}<text x="${x}" y="${a - (r === first ? R + 12 : small ? 15 : 22)}" class="pay">${money(r.pay, 0)}</text>${pie(x, b, R)}<text x="${x}" y="${b + R + (small ? 23 : 38)}" class="cost">${money(r.pizza, 2)}</text>
-        <text x="${x}" y="${floor + (small ? 30 : 38)}" class="pyr">${r.year}</text><text x="${x}" y="${floor + (small ? 57 : 78)}" class="shr">${(100 * r.pizza / r.pay).toFixed(2)}%</text>${small ? '' : `<text x="${x}" y="${floor + 104}" class="of">of a month's pay</text>`}`; }).join('')}
-      ${small ? `<text x="${W / 2}" y="${floor + 84}" class="of">of a month's pay</text>` : ''}
-      <text x="${X(next) + (last.year - next.year) * unit * span / 2}" y="${Y(ch(next, 'pay')) + (small ? 42 : 58)}" class="nm" fill="${PINE}">Median monthly pay</text>
-      <text x="${X(next) + (last.year - next.year) * unit * span / 2}" y="${Y(ch(next, 'pizza')) - (small ? 30 : 42)}" class="nm" fill="${RED}">10 large pizzas</text></svg>`;
+    const W = root.clientWidth, small = W < 640, H = small ? 440 : Math.min(560, Math.max(430, W * .47)), m = { l: small ? 54 : 128, r: small ? 26 : 76, t: small ? 40 : 52, b: 62 }, floor = H - m.b;
+    const top = Math.max(...rows.map(r => r[1])), X = LEAP(years, m.l, W - m.l - m.r, small ? .24 : .36), Y = v => floor - v / top * (floor - m.t), r = small ? 7 : 11;
+    const grid = []; for (let v = 10; v < top; v += 10) grid.push(v);
+    const mid = (X(years[1]) + X(years[z])) / 2, aw = Math.min(small ? 250 : 470, (floor - m.t - (small ? 34 : 52)) * 620 / 440), P = rows.map(([y, v]) => `${X(y)} ${Y(v)}`);
+    root.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of what Kevin's groceries cost. ${rows.map(([y, v]) => `${y}: ${usd(v)}`).join('; ')}. Below the line, a drawing of Kevin in a knit hat pushing a full shopping cart.">
+      ${grid.map(v => `<path d="M${small ? 32 : 44} ${Y(v)}H${W}" stroke="#fff" opacity=".15"/><text x="${small ? 26 : 36}" y="${Y(v) + 4}" text-anchor="end" class="ax">$${v}</text>`).join('')}
+      <rect x="-2000" y="${floor}" width="${W + 4000}" height="${m.b + 2}" fill="#D3E7F2"/><ellipse cx="${mid - (small ? 14 : 30)}" cy="${floor + 1}" rx="${aw * .43}" ry="${small ? 5 : 9}" fill="#A9C8DB"/>
+      <g transform="translate(${mid - aw / 2 - (small ? 14 : 30)} ${floor - aw * 438 / 620}) scale(${aw / 620})">${art}</g>
+      <path d="M${P[0]}L${P[1]}" stroke="${LINE}" stroke-width="${small ? 3 : 5}" stroke-dasharray="${small ? '2 8' : '3 12'}" stroke-linecap="round"/><path class="ln" pathLength="1" d="M${P.slice(1).join('L')}" fill="none" stroke="${LINE}" stroke-width="${small ? 4 : 6}" stroke-linejoin="round" stroke-linecap="round"/>
+      ${rows.map(([y, v], i) => { const x = X(y), q = Y(v), end = !i || i === z;
+        return `<rect x="${x - 3}" y="${q - r - 5}" width="6" height="6" rx="1" fill="#F6C667"/><circle cx="${x}" cy="${q}" r="${r}" fill="#E5383B" stroke="#fff" stroke-width="2"/><text x="${x}" y="${q - r - (small ? 13 : 17)}" class="amt" fill="${!i ? '#8FD6FF' : i === z ? '#7DE8B2' : '#fff'}">${usd(v)}</text><text x="${x}" y="${floor + 33}" text-anchor="middle" class="yr">${y}</text>`; }).join('')}</svg>`;
+  }
+  draw(); let w = root.clientWidth;
+  addEventListener('resize', () => { if (root.clientWidth !== w) { w = root.clientWidth; draw(); } });
+};
+
+/* Growth since 1990: yearly lines for pay and prices, and the cart for the years it was priced. */
+window.GROW = (root, series) => {
+  function draw() {
+    const W = root.clientWidth, small = W < 560, H = small ? 420 : 460, m = { l: 0, r: small ? 112 : 176, t: 18, b: 34 }, floor = H - m.b;
+    const all = series.flatMap(s => s.pts), a = Math.min(...all.map(p => p[0])), z = Math.max(...all.map(p => p[0])), top = Math.max(...all.map(p => p[1]));
+    const X = y => 6 + m.l + (y - a) / (z - a) * (W - m.l - m.r - 6), Y = v => floor - v / top * (floor - m.t), grid = []; for (let v = 0; v <= top; v += 50) grid.push(v);
+    const ends = series.map(s => ({ s, q: Y(s.pts.at(-1)[1]), v: s.pts.at(-1)[1] })).sort((p, q) => p.q - q.q), gap = small ? 40 : 46;
+    ends.forEach((e, i) => { if (i) e.q = Math.max(e.q, ends[i - 1].q + gap); });
+    const ticks = [a, 2000, 2010, 2020, z];
+    root.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart, percent change since ${a}. By ${z}: ${ends.map(e => `${e.s.name} +${Math.round(e.v)}%`).join('; ')}.">
+      ${grid.map(v => `<path d="M0 ${Y(v)}H${W - m.r + 6}" stroke="#7A5C1E" opacity="${v ? .28 : .9}" stroke-width="${v ? 1 : 2}"/>${v ? `<text x="0" y="${Y(v) - 6}" class="gx">+${v}%</text>` : ''}`).join('')}
+      ${ticks.map((y, i) => `<text x="${X(y)}" y="${H - 8}" class="gy" text-anchor="${i ? 'middle' : 'start'}">${y}</text>`).join('')}
+      ${series.map(s => { const g = s.pts.findIndex((p, i) => i && p[0] - s.pts[i - 1][0] > 1), P = s.pts.map(p => `${X(p[0])} ${Y(p[1])}`);
+        return g > 0 ? `<path d="M${P.slice(0, g + 1).join('L')}" stroke="${s.color}" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/><path d="M${P.slice(g).join('L')}" stroke="${s.color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${s.pts.slice(g).map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.500" fill="${s.color}" stroke="#F6C667" stroke-width="1.500"/>`).join('')}`
+          : `<path d="M${P.join('L')}" stroke="${s.color}" stroke-width="${s.wide ? 5 : 3.5}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`; }).join('')}
+      ${ends.map(e => `<path d="M${X(z) + 7} ${Y(e.v)}L${X(z) + 17} ${e.q}" stroke="${e.s.color}" stroke-width="1.500" fill="none"/><text x="${X(z) + 21}" y="${e.q + 1}" class="gn" fill="${e.s.color}">${e.s.name}<tspan x="${X(z) + 21}" dy="1.05em" class="gv">+${Math.round(e.v)}%</tspan></text>`).join('')}</svg>`;
+  }
+  draw(); let w = root.clientWidth;
+  addEventListener('resize', () => { if (root.clientWidth !== w) { w = root.clientWidth; draw(); } });
+};
+
+/* The pizza chart: ten pizzas as a percent of median monthly pay. */
+window.PIZZA = (root, rows) => {
+  const RED = '#C71E1D', years = rows.map(r => r.year), share = r => 100 * r.pizza / r.pay, money = v => '$' + v.toFixed(2);
+  const pie = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#F6C667" stroke="#B86F28" stroke-width="${r * .24}"/>${[[-.4, -.35], [.35, -.3], [.05, .1], [-.35, .4], [.42, .38]].map(([a, b]) => `<circle cx="${x + a * r}" cy="${y + b * r}" r="${r * .17}" fill="${RED}"/>`).join('')}`;
+  function draw() {
+    const W = root.clientWidth, small = W < 640, H = small ? 430 : 520, m = { l: small ? 50 : 122, r: small ? 34 : 84, t: small ? 62 : 84, b: small ? 72 : 92 }, floor = H - m.b;
+    const top = Math.max(...rows.map(share)), X = LEAP(years, m.l, W - m.l - m.r, small ? .3 : .36), Y = v => floor - v / top * (floor - m.t), R = small ? 15 : 25, P = rows.map(r => `${X(r.year)} ${Y(share(r))}`);
+    const grid = []; for (let v = 1; v < top; v += small ? 2 : 1) grid.push(v);
+    root.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of ten large pizzas as a percent of median monthly pay. ${rows.map(r => `${r.year}: ${share(r).toFixed(2)}%, ${money(r.pizza)}`).join('; ')}.">
+      ${grid.map(v => `<path d="M0 ${Y(v)}H${W}" stroke="#B9A2A6" opacity=".45"/><text x="0" y="${Y(v) - 6}" class="pax">${v}%</text>`).join('')}
+      <path d="M${P[0]}L${P[1]}L${X(years[1])} ${floor}L${X(years[0])} ${floor}z" fill="#F6C667" opacity=".35"/><path d="M${P.slice(1).join('L')}L${X(years.at(-1))} ${floor}L${X(years[1])} ${floor}z" fill="#F6C667" opacity=".8"/>
+      <path d="M${P[0]}L${P[1]}" stroke="${RED}" stroke-width="${small ? 4 : 6}" stroke-dasharray="${small ? '3 9' : '4 14'}" stroke-linecap="round"/><path d="M${P.slice(1).join('L')}" stroke="${RED}" stroke-width="${small ? 5 : 7}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="0" y="${floor}" width="${W}" height="${m.b}" rx="14" fill="#fff"/><path d="M0 ${floor}H${W}" stroke="#B86F28" stroke-width="4"/>
+      ${rows.map(r => { const x = X(r.year), q = Y(share(r)); return `${pie(x, q, R)}<text x="${x}" y="${q - R - (small ? 11 : 17)}" class="cost">${share(r).toFixed(2)}%</text><text x="${x}" y="${floor + (small ? 29 : 36)}" class="pyr">${r.year}</text><text x="${x}" y="${floor + (small ? 54 : 69)}" class="shr">${money(r.pizza)}</text>`; }).join('')}</svg>`;
   }
   draw(); let w = root.clientWidth;
   addEventListener('resize', () => { if (root.clientWidth !== w) { w = root.clientWidth; draw(); } });

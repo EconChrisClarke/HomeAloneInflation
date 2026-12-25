@@ -24,16 +24,15 @@
   <div id="lights" class="lights"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
   <nav class="bar" id="top" aria-label="Main">
-    <div class="links"><a href="#affordability">Affordability</a><a href="#pizza">Pizza</a><a href="#receipt">Receipts</a><a href="#methods">Methods</a><a href="#sheet">Spreadsheet</a><a href="#about">About</a></div>
+    <div class="links"><a href="#inflation">Inflation</a><a href="#affordability">Affordability</a><a href="#pizza">Pizza</a><a href="#receipt">Receipts</a><a href="#methods">Methods</a><a href="#sheet">Spreadsheet</a><a href="#about">About</a></div>
   </nav>
   <div class="marquee"><h1>Home Alone <span>Price Index</span></h1></div>
   <div class="hero-in">
     <p class="claim">Kevin paid <span class="was">$19.83</span> for groceries. <span id="h-when">Today the same cart is</span> <span class="now" id="h-now">$44.59</span>.</p>
   </div>
   <figure class="star" id="chart">
-    <div class="star-head"><h2 id="star-h">Grocery prices rose 1.9% in 2025. Kevin's cart rose 0.4%.</h2>
-    <p>Annual inflation rate, percent change from the year before</p></div>
-    <div class="plot-box"><div class="plot" id="star"></div>
+    <p class="cap">The price of Kevin's groceries, for the same quantities each year</p>
+    <div class="plot-box"><div class="plot" id="basket"></div>
     <a class="stamp" href="https://www.tiktok.com/@econchrisclarke" aria-label="EconChrisClarke"><span class="logo"></span><span class="mark">ECON<br>CHRIS<br>CLARKE</span></a></div>
   </figure>
 </header>
@@ -41,11 +40,23 @@
   <p class="lede">Every December, I track the <i>Home Alone</i> shopping cart.</p>
   <p class="lede">Kevin's grocery basket rose higher this year because of toy inflation - army men rose by 24%!</p>
   <p class="lede">Most media analysts get the wrong number, because they do not control for quantity changes over time.</p>
-  <p class="src">Source: EconChrisClarke calculations, BLS <a href="https://fred.stlouisfed.org/series/CUUR0000SAF11">CPI food at home</a>, November to November, not seasonally adjusted. I began tracking Kevin's groceries in 2023, so our first inflation reading is in 2024.</p>
+  <p class="src">Source: EconChrisClarke calculations. Prices include tax. The dashed line skips from 1990 to 2023, when I began tracking Kevin's groceries.</p>
   <p class="pending" id="pending" hidden></p>
 </div></div>
 
 <main>
+<section class="rate" id="inflation">
+  <figure class="star">
+    <div class="star-head"><h2 id="star-h"></h2>
+    <p>Annual inflation rate, percent change from the year before</p></div>
+    <div class="plot-box"><div class="plot" id="star"></div>
+    <a class="stamp" href="https://www.tiktok.com/@econchrisclarke" aria-label="EconChrisClarke"><span class="logo"></span><span class="mark">ECON<br>CHRIS<br>CLARKE</span></a></div>
+  </figure>
+</section>
+<div class="under slim"><div class="wrap">
+  <p class="src">Source: EconChrisClarke calculations, BLS <a href="https://fred.stlouisfed.org/series/CUUR0000SAF11">CPI food at home</a>, November to November, not seasonally adjusted. I began tracking Kevin's groceries in 2023, so our first inflation reading is in 2024.</p>
+</div></div>
+
 <section class="gold" id="affordability">
   <div class="wrap">
     <h2>Affordability</h2>
@@ -61,8 +72,8 @@
     <figure>
       <h3 id="since-h"></h3>
       <p class="sub" id="since-sub"></p>
-      <div class="bars" id="since"></div>
-      <figcaption>Source: Home Alone Price Index; BLS <a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPI all items</a> and <a href="https://fred.stlouisfed.org/series/CUUR0000SAF11">CPI food at home</a>, November; median weekly earnings, Q3.</figcaption>
+      <div class="plot" id="since"></div>
+      <figcaption>Source: Home Alone Price Index; BLS <a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPI all items</a> and <a href="https://fred.stlouisfed.org/series/CUUR0000SAF11">CPI food at home</a>, November; median weekly earnings, Q3. Kevin's cart has prices for 1990 and 2023 on, so the dotted line skips the years between.</figcaption>
     </figure>
   </div>
   <p class="wrap work" id="work"></p>
@@ -78,14 +89,14 @@
       <figure><img src="img/pizza-scene.webp" width="848" height="451" loading="lazy" alt="Home Alone scene: a delivery driver holds a tall stack of pizza boxes next to a police officer. The subtitle reads: Okay, that's $122.50."><figcaption>Screenshot from <i>Home Alone</i>.</figcaption></figure>
     </div>
     <figure class="slices">
-      <h3 id="pizza-h"></h3>
-      <p class="sub">Percent change since 1990</p>
+      <div class="said"><h3 id="pizza-h"></h3>
+      <p class="sub">10 large pizzas as a percent of median monthly pay</p></div>
       <div class="plot" id="pizza-plot"></div>
-      <figcaption>Source: Little Caesars online orders for 5 pepperoni and 5 cheese, with delivery, fees and tax, before tip; <a href="https://fred.stlouisfed.org/series/LES1252881500Q">BLS median usual weekly earnings, full-time workers, Q3</a> × 52/12. The dashed lines skip from 1990 to 2023.</figcaption>
+      <figcaption>Source: Little Caesars online orders for 5 pepperoni and 5 cheese, with delivery, fees and tax, before tip; <a href="https://fred.stlouisfed.org/series/LES1252881500Q">BLS median usual weekly earnings, full-time workers, Q3</a> × 52/12. The dashed line skips from 1990 to 2023.</figcaption>
     </figure>
     <div class="shots">
       <h3>The Little Caesars orders</h3>
-      <p class="intro">I use the Little Caesars nearest to Kevin's house.</p>
+      <p class="intro">I use the Little Caesars nearest to <a href="https://www.zillow.com/homedetails/671-Lincoln-Ave-Winnetka-IL-60093/3360197_zpid/">Kevin's house</a>.</p>
       <div class="gallery orders" id="orders"></div>
     </div>
   </div>
@@ -178,7 +189,7 @@
   <div class="wrap two">
     <div>
       <h2>About</h2>
-      <p>I calculate the amount of Kevin McCallister's grocery purchase by using my local Walmart. There is no equivalent grocery store walking distance to Kevin's Chicago suburb home. I do use the Little Caesars nearest to Kevin's house and pay for the delivery fee.</p>
+      <p>I calculate the amount of Kevin McCallister's grocery purchase by using my local Walmart. There is no equivalent grocery store walking distance to Kevin's Chicago suburb home. However, because Little Caesars delivers to their house, I use the Chicago location. Interestingly, this has resulted in higher pizza prices than other neighborhood Little Caesars.</p>
       <p>Of course, this is a simple small-sample exercise. Our cost of living spans many more goods. The BLS currently tracks around <a href="https://www.bls.gov/opub/hom/cpi/design.htm">80,000 goods and services</a>. Other private inflation measures <a href="https://truflation.com/documents">track millions</a>.</p>
       <p>The item links go to today's Walmart listings, so the price you see may not match the ones I recorded in December.</p>
     </div>
@@ -191,7 +202,7 @@
         <li><a href="https://www.tiktok.com/@econchrisclarke/video/7307062333262581038">How I measured the items</a><small>TikTok video, November 2023</small></li>
       </ul>
       <a class="sig" href="https://www.tiktok.com/@econchrisclarke"><span class="logo"></span><span class="mark">ECON<br>CHRIS<br>CLARKE</span></a>
-      <p class="bio">Chris Clarke teaches Economics at Washington State University. Follow his work on <a href="https://www.tiktok.com/@econchrisclarke">TikTok</a>, <a href="https://www.instagram.com/econchrisclarke/">Instagram</a>, <a href="https://www.youtube.com/@EconChrisClarke">YouTube</a>, <a href="https://x.com/EconChrisClarke">X</a>, or <a href="https://econchrisclarke.substack.com/">Substack</a>.</p>
+      <p class="bio">Chris Clarke teaches Economics at <a href="https://ses.wsu.edu/faculty/wsu-profile/christopher.clarke/">Washington State University</a>. Follow his work on <a href="https://www.tiktok.com/@econchrisclarke">TikTok</a>, <a href="https://www.instagram.com/econchrisclarke/">Instagram</a>, <a href="https://www.youtube.com/@EconChrisClarke">YouTube</a>, <a href="https://x.com/EconChrisClarke">X</a>, or <a href="https://econchrisclarke.substack.com/">Substack</a>.</p>
     </div>
   </div>
 </footer>
