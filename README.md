@@ -2,7 +2,7 @@
 
 In *Home Alone* (1990), Kevin buys ten things and pays $19.83. Every December I price the same cart.
 
-**Live page:** https://econchrisclarke.github.io/HomeAloneInflation/
+**Live page:** https://homealonepriceindex.org/
 
 | Year | Total | Percent of median monthly earnings |
 |---|---|---|
