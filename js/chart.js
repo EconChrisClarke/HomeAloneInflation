@@ -49,7 +49,7 @@ window.BASKET = (root, art, rows) => {
     const top = Math.max(...rows.map(r => r[1])), X = LEAP(years, m.l, W - m.l - m.r, small ? .24 : .36), Y = v => floor - v / top * (floor - m.t), r = small ? 7 : 11;
     const grid = []; for (let v = 10; v < top; v += 10) grid.push(v);
     const mid = (X(years[1]) + X(years[z])) / 2, aw = Math.min(small ? 250 : 470, (floor - m.t - (small ? 34 : 52)) * 620 / 400), P = rows.map(([y, v]) => `${X(y)} ${Y(v)}`);
-    root.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of what Kevin's groceries cost. ${rows.map(([y, v]) => `${y}: ${usd(v)}`).join('; ')}. Below the line, a drawing of Kevin in a knit hat pushing a full shopping cart.">
+    root.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of what Kevin's groceries cost. ${rows.map(([y, v]) => `${y}: ${usd(v)}`).join('; ')}. Below the line, a drawing of a shopper in a winter hat behind a full shopping cart.">
       ${grid.map(v => `<path d="M${small ? 32 : 44} ${Y(v)}H${W}" stroke="#fff" opacity=".15"/><text x="${small ? 26 : 36}" y="${Y(v) + 4}" text-anchor="end" class="ax">$${v}</text>`).join('')}
       <rect x="-2000" y="${floor}" width="${W + 4000}" height="${m.b + 2}" fill="#D3E7F2"/><ellipse cx="${mid - (small ? 14 : 30)}" cy="${floor + 1}" rx="${aw * .43}" ry="${small ? 5 : 9}" fill="#A9C8DB"/>
       <g transform="translate(${mid - aw / 2 - (small ? 14 : 30)} ${floor - aw * 396 / 620}) scale(${aw / 620})">${art}</g>
