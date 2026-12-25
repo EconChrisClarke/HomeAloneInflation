@@ -44,4 +44,6 @@ To start a new year, copy the last block in `js/data.js` and set the shelf price
 
 There is no build step. Open `index.html` in a browser to preview.
 
+Before publishing any change to `css/` or `js/`, change the `?v=` value on all six of those links in `index.html`. Browsers keep saved copies of these files, and a new value makes them load the new ones. Without it, a returning visitor can get the new page with old charts.
+
 A fan project for teaching economics. Not affiliated with the film or any brand named here.
