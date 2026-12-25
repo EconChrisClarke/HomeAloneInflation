@@ -48,11 +48,11 @@ window.BASKET = (root, art, rows) => {
     const W = root.clientWidth, small = W < 640, H = small ? 440 : Math.min(560, Math.max(430, W * .47)), m = { l: small ? 54 : 128, r: small ? 26 : 76, t: small ? 40 : 52, b: 62 }, floor = H - m.b;
     const top = Math.max(...rows.map(r => r[1])), X = LEAP(years, m.l, W - m.l - m.r, small ? .24 : .36), Y = v => floor - v / top * (floor - m.t), r = small ? 7 : 11;
     const grid = []; for (let v = 10; v < top; v += 10) grid.push(v);
-    const mid = (X(years[1]) + X(years[z])) / 2, aw = Math.min(small ? 250 : 470, (floor - m.t - (small ? 34 : 52)) * 620 / 440), P = rows.map(([y, v]) => `${X(y)} ${Y(v)}`);
+    const mid = (X(years[1]) + X(years[z])) / 2, aw = Math.min(small ? 250 : 470, (floor - m.t - (small ? 34 : 52)) * 620 / 400), P = rows.map(([y, v]) => `${X(y)} ${Y(v)}`);
     root.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of what Kevin's groceries cost. ${rows.map(([y, v]) => `${y}: ${usd(v)}`).join('; ')}. Below the line, a drawing of Kevin in a knit hat pushing a full shopping cart.">
       ${grid.map(v => `<path d="M${small ? 32 : 44} ${Y(v)}H${W}" stroke="#fff" opacity=".15"/><text x="${small ? 26 : 36}" y="${Y(v) + 4}" text-anchor="end" class="ax">$${v}</text>`).join('')}
       <rect x="-2000" y="${floor}" width="${W + 4000}" height="${m.b + 2}" fill="#D3E7F2"/><ellipse cx="${mid - (small ? 14 : 30)}" cy="${floor + 1}" rx="${aw * .43}" ry="${small ? 5 : 9}" fill="#A9C8DB"/>
-      <g transform="translate(${mid - aw / 2 - (small ? 14 : 30)} ${floor - aw * 438 / 620}) scale(${aw / 620})">${art}</g>
+      <g transform="translate(${mid - aw / 2 - (small ? 14 : 30)} ${floor - aw * 396 / 620}) scale(${aw / 620})">${art}</g>
       <path d="M${P[0]}L${P[1]}" stroke="${LINE}" stroke-width="${small ? 3 : 5}" stroke-dasharray="${small ? '2 8' : '3 12'}" stroke-linecap="round"/><path class="ln" pathLength="1" d="M${P.slice(1).join('L')}" fill="none" stroke="${LINE}" stroke-width="${small ? 4 : 6}" stroke-linejoin="round" stroke-linecap="round"/>
       ${rows.map(([y, v], i) => { const x = X(y), q = Y(v), end = !i || i === z;
         return `<rect x="${x - 3}" y="${q - r - 5}" width="6" height="6" rx="1" fill="#F6C667"/><circle cx="${x}" cy="${q}" r="${r}" fill="#E5383B" stroke="#fff" stroke-width="2"/><text x="${x}" y="${q - r - (small ? 13 : 17)}" class="amt" fill="${!i ? '#8FD6FF' : i === z ? '#7DE8B2' : '#fff'}">${usd(v)}</text><text x="${x}" y="${floor + 33}" text-anchor="middle" class="yr">${y}</text>`; }).join('')}</svg>`;

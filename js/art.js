@@ -45,7 +45,7 @@ window.ART = (() => {
     const flake=(x,y)=>`<path d="M${x-9} ${y}l9-9 9 9-9 9z" fill="${C.red}"/><circle cx="${x}" cy="${y}" r="3" fill="${knit}"/>`;
     const wires=Array.from({length:13},(_,i)=>{const t=i/12;return `M${72+476*t} 262L${112+396*t} 392`}).join('');
     const roll=(x,y)=>`<rect x="${x}" y="${y}" width="50" height="58" rx="9" fill="#fff"/><ellipse cx="${x+25}" cy="${y+9}" rx="24" ry="9" fill="#EAF1F6"/><ellipse cx="${x+25}" cy="${y+9}" rx="8" ry="3.500" fill="#A98A63"/><path d="M${x} ${y+36}h50" stroke="#8FC4E8" stroke-width="7"/>`;
-    return `<svg viewBox="0 0 620 440">
+    return `<svg viewBox="0 0 620 400">
       <path d="M178 330c-4-74 26-116 84-126h96c58 10 88 52 84 126z" fill="${coat}"/><path d="M262 204l-26 126M358 204l26 126" stroke="${coatD}" stroke-width="5" fill="none"/>
       <path d="M252 206c-22 4-34 16-36 34l62 14zM368 206c22 4 34 16 36 34l-62 14z" fill="${coatD}"/>
       <path d="M262 190h96l14 34c-34 22-90 22-124 0z" fill="${C.red}"/><path d="M284 226h42l8 90h-54z" fill="${C.red}"/><path d="M256 212c34 18 74 18 108 0M286 250h42M284 274h46" stroke="${C.dred}" stroke-width="5" fill="none"/>
@@ -68,8 +68,7 @@ window.ART = (() => {
       ${roll(406,268)}${roll(452,274)}${roll(406,322)}${roll(452,328)}
       <g transform="translate(-24 0)"><path d="M482 306c0-10 6-16 14-18v-14h42v14c12 4 18 16 18 30l-6 72h-68z" fill="#F0642F"/><rect x="494" y="232" width="46" height="46" rx="6" fill="#D94A1B"/><rect x="492" y="274" width="50" height="8" fill="${C.navy}"/><circle cx="516" cy="340" r="19" fill="${C.gold}"/><circle cx="516" cy="340" r="9" fill="${C.red}"/></g>
       <g fill="${skin}"><rect x="222" y="234" width="50" height="29" rx="13"/><rect x="348" y="234" width="50" height="29" rx="13"/></g><path d="M235 246v13M247 246v13M259 246v13M361 246v13M373 246v13M385 246v13" stroke="#D79F78" stroke-width="3" stroke-linecap="round"/>
-      <path d="${wires}M84 302h452M96 344h428" stroke="${steel}" stroke-width="4.500" fill="none" stroke-linecap="round"/><path d="M66 262h488M110 392h400" stroke="#E6ECF1" stroke-width="10" stroke-linecap="round"/><path d="M128 396l-12 20M492 396l12 20" stroke="${steel}" stroke-width="8"/>
-      <circle cx="116" cy="424" r="15" fill="#33465F"/><circle cx="116" cy="424" r="5" fill="${steel}"/><circle cx="504" cy="424" r="15" fill="#33465F"/><circle cx="504" cy="424" r="5" fill="${steel}"/>
+      <path d="${wires}M84 302h452M96 344h428" stroke="${steel}" stroke-width="4.500" fill="none" stroke-linecap="round"/><path d="M66 262h488M110 392h400" stroke="#E6ECF1" stroke-width="10" stroke-linecap="round"/>
     </svg>`;
   }
 
