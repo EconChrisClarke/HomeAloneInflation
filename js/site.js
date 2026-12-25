@@ -90,23 +90,27 @@
   receipt(); detail();
 
   // ---- screenshots: hover to read, click to open full size ----
-  const shots = priced.slice().reverse(), src = y => `img/prices-${y}.webp`, peek = $('peek'), viewer = $('viewer');
-  $('gallery').innerHTML = shots.map(y => `<button type="button" data-y="${y}" aria-label="Open the December ${y} price screenshots"><img src="${src(y)}" width="1080" height="1404" loading="lazy" alt=""><span>${y}</span></button>`).join('');
-  let timer;
+  const peek = $('peek'), viewer = $('viewer');
+  let timer, set, at;
   const hide = () => { clearTimeout(timer); peek.classList.remove('on'); };
-  $('gallery').querySelectorAll('button').forEach(b => {
-    b.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || innerWidth < 900) return; clearTimeout(timer);
-      timer = setTimeout(() => { const r = b.getBoundingClientRect(), left = r.left + r.width / 2 < innerWidth / 2; peek.src = src(b.dataset.y); peek.style.left = left ? 'auto' : '16px'; peek.style.right = left ? '16px' : 'auto'; peek.style.transformOrigin = left ? '0 60%' : '100% 60%'; peek.classList.add('on'); }, 130); });
-    b.addEventListener('pointerleave', hide);
-    b.addEventListener('click', () => { hide(); open(+b.dataset.y); viewer.showModal(); });
-  });
+  const open = n => { at = n; const s = set[n]; $('v-img').src = s.src; $('v-img').alt = s.alt; $('v-img').style.cssText = s.small ? 'width:min(100%,560px);min-width:0;margin:auto' : ''; $('v-title').textContent = s.title; $('v-prev').disabled = !set[n + 1]; $('v-next').disabled = !set[n - 1]; };
+  const step = d => { if (set[at + d]) open(at + d); };
+  function gallery(root, list) { // newest first
+    root.innerHTML = list.map((s, n) => `<button type="button" data-y="${s.year}" data-n="${n}" aria-label="Open: ${s.title}"><img src="${s.src}" loading="lazy" alt=""><span>${s.year}</span></button>`).join('');
+    root.querySelectorAll('button').forEach(b => {
+      const s = list[b.dataset.n];
+      b.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || innerWidth < 900) return; clearTimeout(timer);
+        timer = setTimeout(() => { const r = b.getBoundingClientRect(), left = r.left + r.width / 2 < innerWidth / 2; peek.src = s.src; peek.classList.toggle('small', !!s.small); peek.style.left = left ? 'auto' : '16px'; peek.style.right = left ? '16px' : 'auto'; peek.style.transformOrigin = left ? '0 60%' : '100% 60%'; peek.classList.add('on'); }, 130); });
+      b.addEventListener('pointerleave', hide);
+      b.addEventListener('click', () => { hide(); set = list; open(+b.dataset.n); viewer.showModal(); });
+    });
+  }
+  gallery($('gallery'), priced.slice().reverse().map(y => ({ year: y, src: `img/prices-${y}.webp`, title: `December ${y}`, alt: `December ${y} prices, Walmart.com, Pullman, WA: ` + D.items.map(i => `${i.name}, ${D.years[y].items[i.id].pack}, ${usd(D.years[y].items[i.id].shelf)}`).join('; ') })));
+  gallery($('orders'), priced.filter(y => D.years[y].pizza).reverse().map(y => ({ year: y, small: true, src: `img/pizza-${y}.webp`, title: `Little Caesars, December ${y}`, alt: `Little Caesars order in December ${y}: 5 large cheese and 5 large pepperoni pizzas, order total ${usd(D.years[y].pizza)}` })));
   addEventListener('scroll', hide, { passive: true });
-  let shown;
-  const open = y => { shown = y; $('v-img').src = src(y); $('v-img').alt = `December ${y} prices, Walmart.com, Pullman, WA: ` + D.items.map(i => `${i.name}, ${D.years[y].items[i.id].pack}, ${usd(D.years[y].items[i.id].shelf)}`).join('; '); $('v-title').textContent = `December ${y}`; $('v-prev').disabled = y === priced[0]; $('v-next').disabled = y === last; };
-  const step = d => { const y = priced[priced.indexOf(shown) + d]; if (y) open(y); };
-  $('v-prev').addEventListener('click', () => step(-1)); $('v-next').addEventListener('click', () => step(1)); $('v-close').addEventListener('click', () => viewer.close());
+  $('v-prev').addEventListener('click', () => step(1)); $('v-next').addEventListener('click', () => step(-1)); $('v-close').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
-  viewer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  viewer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(1); if (e.key === 'ArrowRight') step(-1); });
 
   // ---- affordability ----
   const shares = done.map(share), low = Math.min(...shares), record = share(last) === low;
@@ -139,9 +143,9 @@
   movers(pairs[0]);
 
   // ---- pizza ----
-  const noPizza = priced.filter(y => !D.years[y].pizza);
-  $('pizza-note').textContent = `Each pizza is a month of median pay, and the slice is what the order takes. The modern order is 5 pepperoni and 5 cheese, with delivery, fees and tax, before tip.${noPizza.length ? ` I do not have a Little Caesars price for ${noPizza.join(' or ')}.` : ''}`;
-  $('pies').innerHTML = done.filter(y => D.years[y].pizza).map(y => { const s = 100 * D.years[y].pizza / monthly(y); return `<div>${A.pizza(s)}<p><b>${usd(D.years[y].pizza)}</b>${y}, ${s.toFixed(2)}% of a month's pay</p></div>`; }).join('');
+  const pz = done.filter(y => D.years[y].pizza).map(y => ({ year: y, pizza: D.years[y].pizza, pay: monthly(y) })), p0 = pz[0], p1 = pz.at(-1);
+  $('pizza-h').textContent = p1.pizza < p0.pizza && p1.pay > p0.pay ? `Pay ${p1.pay / p0.pay > 2.95 && p1.pay / p0.pay < 3.05 ? 'tripled' : `rose ${pct(100 * (p1.pay / p0.pay - 1), 0).replace('+', '')}`}. The price of 10 pizzas fell ${pct(100 * (p1.pizza / p0.pizza - 1), 0).slice(1)}.` : 'Median wages compared to the pizza price';
+  PIZZA($('pizza-plot'), pz);
 
   // ---- spreadsheet ----
   const tabs = SHEET.build(D, { adj, sub: subOf, tax: taxOf, total, monthly, share, sticker }, done);

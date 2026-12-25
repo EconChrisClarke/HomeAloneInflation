@@ -26,7 +26,7 @@
   <nav class="bar" id="top" aria-label="Main">
     <div class="links"><a href="#affordability">Affordability</a><a href="#pizza">Pizza</a><a href="#receipt">Receipts</a><a href="#methods">Methods</a><a href="#sheet">Spreadsheet</a><a href="#about">About</a></div>
   </nav>
-  <h1>Home Alone <span>Price Index</span></h1>
+  <div class="marquee"><h1>Home Alone <span>Price Index</span></h1></div>
   <div class="hero-in">
     <p class="claim">Kevin paid <span class="was">$19.83</span> for groceries. <span id="h-when">Today the same cart is</span> <span class="now" id="h-now">$44.59</span>.</p>
   </div>
@@ -70,10 +70,24 @@
 
 <section class="rose" id="pizza">
   <div class="wrap">
-    <h2>Pizza prices actually shrunk</h2>
-    <p class="intro">In the opening scene, Kevin's family orders 10 large pizzas from Little Nero's Pizza for $122.50 (plus tip). Little Nero's is a fictional spin on the real-world Little Caesars. So, how much do 10 classic cheese and pepperoni pizzas from the genuine Little Caesars near the McCallister house compare?</p>
-    <div class="pies" id="pies"></div>
-    <p class="fine" id="pizza-note"></p>
+    <div class="scene">
+      <div>
+        <h2>Pizza prices actually shrunk</h2>
+        <p class="intro">In the opening scene, Kevin's family orders 10 large pizzas from Little Nero's Pizza for $122.50 (plus tip). <a href="https://homealone.fandom.com/wiki/Little_Nero%27s_Pizza">Little Nero's</a> is a fictional take on the real-world Little Caesars. So, how much do 10 classic cheese and pepperoni pizzas from the genuine Little Caesars near the McCallister house compare?</p>
+      </div>
+      <figure><img src="img/pizza-scene.webp" width="848" height="451" loading="lazy" alt="Home Alone scene: a delivery driver holds a tall stack of pizza boxes next to a police officer. The subtitle reads: Okay, that's $122.50."><figcaption>Screenshot from <i>Home Alone</i>.</figcaption></figure>
+    </div>
+    <figure class="slices">
+      <h3 id="pizza-h"></h3>
+      <p class="sub">Percent change since 1990</p>
+      <div class="plot" id="pizza-plot"></div>
+      <figcaption>Source: Little Caesars online orders for 5 pepperoni and 5 cheese, with delivery, fees and tax, before tip; <a href="https://fred.stlouisfed.org/series/LES1252881500Q">BLS median usual weekly earnings, full-time workers, Q3</a> × 52/12. The dashed lines skip from 1990 to 2023.</figcaption>
+    </figure>
+    <div class="shots">
+      <h3>The Little Caesars orders</h3>
+      <p class="intro">I use the Little Caesars nearest to Kevin's house.</p>
+      <div class="gallery orders" id="orders"></div>
+    </div>
   </div>
 </section>
 
@@ -114,7 +128,7 @@
   <div class="wrap">
     <h2>Methods</h2>
     <p class="callout">General media reporting gets this question wrong.</p>
-    <p class="intro">See <a href="https://www.usatoday.com/story/graphics/2026/12/20/the-cost-of-groceries-in-home-alone-in-2026-dollars/93283547007/">USA Today's $60.49</a>, <a href="https://www.mor-tv.com/article/home-alone-grocery-plaza-cost-2026/74774147">MOR-TV's $55.12</a>, and <a href="https://www.heraldonline.com/news/state/north-carolina/article318715075.html">The Herald's $59.48 for Asheville, North Carolina</a>, as a few examples.</p>
+    <p class="intro">See <a href="https://www.usatoday.com/story/graphics/2026/12/20/the-cost-of-groceries-in-home-alone-in-2026-dollars/93283547007/">USA Today's $60.49</a>, <a href="https://www.mor-tv.com/article/home-alone-grocery-plaza-cost-2026/74774147">MOR-TV's $55.12</a>, and <a href="https://www.heraldonline.com/news/state/north-carolina/article318715075.html">The Herald's $59.58 for Asheville, North Carolina</a>, as a few examples.</p>
     <p class="intro">Comparing prices over time requires great care. Many packages now come in larger quantities than they did in 1990. This is the opposite of shrinkflation!</p>
 
     <h3>What Kevin bought</h3>
@@ -171,7 +185,7 @@
     <div>
       <h2>See the earlier write ups and videos</h2>
       <ul class="seen">
-        <li><a href="https://www.youtube.com/watch?v=kOMKsIlXy_E">How Much Do Home Alone Groceries Cost Today?</a><small>YouTube video, December 2025</small></li>
+        <li><a href="https://www.tiktok.com/@econchrisclarke/video/7587922452689292575">How Much Do Home Alone Groceries Cost Today?</a><small>TikTok video, December 2025. Also on <a href="https://www.youtube.com/watch?v=kOMKsIlXy_E">YouTube</a></small></li>
         <li><a href="https://econchrisclarke.wordpress.com/2024/12/23/home-alone-price-index-2024/">Home Alone Price Index 2024</a><small>The write up on my blog, December 2024</small></li>
         <li><a href="https://www.mondayeconomist.com/p/home-alone-prices">Monday Morning Economist</a><small>With my friend Jadrian Wooten, December 2023</small></li>
         <li><a href="https://www.tiktok.com/@econchrisclarke/video/7307062333262581038">How I measured the items</a><small>TikTok video, November 2023</small></li>

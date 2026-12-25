@@ -22,7 +22,7 @@ Edit `js/data.js`. It is the only file with numbers in it.
 2. Check `pack` against the listing. If the size changed, update `pack` and `scale`. Example: an 80 oz bottle counted as 64 oz is `scale: [64, 80]`.
 3. Check `weekly`, `foodCpi` and `cpi` against FRED (`LES1252881500Q` Q3, `CUUR0000SAF11` November, `CPIAUCNS` November).
 4. Open each item's `url` and swap it if Walmart now sells the product on a different page.
-5. Add `pizza` if you priced the ten-pizza order. Leave it `null` if not.
+5. Add `pizza` if you priced the ten-pizza order. Leave it `null` if not. Save the order screenshot as `img/pizza-YEAR.webp`.
 
 The year appears on the page once all ten prices are in. Totals, headlines, charts and the CSV download update by themselves. Save that year's price screenshot as `img/prices-YEAR.webp` (1080 x 1404) so it shows in the gallery, and update the table above. Rewrite the sentence about this year's biggest mover under the opening chart in `index.html`; it is typed by hand.
 
@@ -37,6 +37,8 @@ To start a new year, copy the last block in `js/data.js` and set the shelf price
 - `js/sheet.js`: the spreadsheet on the page and its Excel download
 - `js/art.js`: the drawings, all original
 - `img/prices-YEAR.webp`: the price screenshots
+- `img/pizza-YEAR.webp`: the Little Caesars orders
+- `img/pizza-scene.webp`: the pizza delivery scene
 - `img/tide-measure.webp`: the Tide measurement, from the 2023 Monday Morning Economist post
 - `img/share.png`: preview image for social posts
 

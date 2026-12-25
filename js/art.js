@@ -54,14 +54,6 @@ window.ART = (() => {
       <text x="60" y="169" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="25" fill="#fff">${year}</text><text x="60" y="187" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="13" fill="#fff">${label}</text></svg>`;
   }
 
-  /* A pizza is one month of pay. The pulled slice is the McCallister order. */
-  function pizza(pct){
-    const a=pct/100*2*Math.PI, r=88, p=(t,q=r)=>[q*Math.sin(t),-q*Math.cos(t)], big=1;
-    const [x,y]=p(a), m=a/2, ox=20*Math.sin(m), oy=-20*Math.cos(m);
-    const seeds=[[20,.9],[56,1.25],[34,1.9],[62,2.35],[26,2.9],[60,3.3],[38,3.9],[64,4.35],[24,4.8],[58,5.3],[42,5.85]];
-    const rest=`M0 0L${x} ${y}A${r} ${r} 0 ${big} 1 0 ${-r}Z`, slice=`M0 0L0 ${-r}A${r} ${r} 0 0 1 ${x} ${y}Z`;
-    return `<svg viewBox="-112 -118 224 224" aria-hidden="true"><path d="${rest}" fill="${C.gold}" stroke="#B8702A" stroke-width="7" stroke-linejoin="round"/>${seeds.map(([q,t])=>{const[u,v]=p(t,q);return `<circle cx="${u}" cy="${v}" r="9" fill="${C.red}"/>`}).join('')}<path d="${slice}" transform="translate(${ox} ${oy})" fill="${C.red}" stroke="${C.dred}" stroke-width="3" stroke-linejoin="round"/></svg>`;
-  }
 
   function jug(frac,id){
     const top=20+(1-frac)*170;
@@ -71,5 +63,5 @@ window.ART = (() => {
   }
 
   const logo = `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${C.red}"/><g fill="none" stroke="#fff" stroke-width="9.500"><path d="M21.500 10.500v74h69"/><path d="M30 82 80 14M24 26l64 44" stroke-linecap="round"/></g></svg>`;
-  return { icon:id=>wrap(icons[id]), house, lights, can, pizza, jug, logo, C };
+  return { icon:id=>wrap(icons[id]), house, lights, can, jug, logo, C };
 })();
