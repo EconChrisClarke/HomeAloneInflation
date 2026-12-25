@@ -29,7 +29,9 @@
   const why = jump > .5 && big.d > jump / 2 ? `${big.i.name} account for ${usd(big.d)} of this year's ${usd(jump)} increase${big.i.id === 'army' ? ', and the set is a different one each year' : ''}. Without them, the cart ${Math.abs(rest) < .05 ? 'did not change' : `${rest > 0 ? 'rose' : 'fell'} ${Math.abs(rest).toFixed(1)}%`}.` : '';
   if (waiting.length) { $('pending').hidden = false; $('pending').textContent = `${waiting[0]} cart prices are coming soon. Kevin is still in line.`; }
 
-  // ---- the opening chart: annual inflation ----
+  BASKET($('basket'), A.shopper().replace(/^<svg[^>]*>|<\/svg>$/g, ''), done.map(y => [y, total(y)]));
+
+  // ---- the second chart: annual inflation ----
   const food = { ...D.priorFoodCpi }; all.filter(y => D.years[y].foodCpi).forEach(y => { food[y] = D.years[y].foodCpi; });
   const rates = {
     cpi: all.filter(y => food[y] && food[y - 1]).map(y => [y, 100 * (food[y] / food[y - 1] - 1)]),
@@ -116,11 +118,12 @@
   const shares = done.map(share), low = Math.min(...shares), record = share(last) === low;
   $('share-h').textContent = record ? "It's the most affordable Home Alone yet" : share(last) > share(before) ? 'Home Alone affordability worsened this year, halting long term improvement' : 'Home Alone affordability improved this year';
   $('share').innerHTML = done.map((y, i) => `<div>${share(y).toFixed(2)}%<i style="height:${86 * share(y) / Math.max(...shares) * (innerWidth > 860 ? 3.2 : 2.6)}px;background:${i % 2 ? C.pine : C.red}"></i><span>${y}</span></div>`).join('');
-  const L = D.years[last], B = D.years[base];
-  const since = [['Median weekly earnings', L.weekly / B.weekly, C.pine], ['All consumer prices', L.cpi / B.cpi, '#6B7280'], ['Grocery prices', L.foodCpi / B.foodCpi, '#6B7280'], ["Kevin's cart", total(last) / total(base), C.red]].sort((a, b) => b[1] - a[1]);
-  $('since-h').textContent = since[0][0] === 'Median weekly earnings' ? 'Median wages grew more than cost of living' : 'How the cart compares';
-  $('since-sub').textContent = `Percent increase, ${base} to ${last}`;
-  $('since').innerHTML = since.map(([n, x, c]) => `<p>${n}<span><i style="width:${80 * (x - 1) / (since[0][1] - 1)}%;background:${c}"></i>${pct(100 * (x - 1), 0)}</span></p>`).join('');
+  const H = D.history, hy = Object.keys(H).map(Number).filter(y => y <= last), grew = n => hy.map(y => [y, 100 * (H[y][n] / H[base][n] - 1)]);
+  const since = [{ name: 'Median wages', color: C.pine, wide: true, pts: grew(0) }, { name: 'All prices', color: '#4A5361', pts: grew(1) }, { name: 'Groceries', color: '#8A4B08', pts: grew(2) }, { name: "Kevin's cart", color: C.red, pts: done.map(y => [y, 100 * (total(y) / total(base) - 1)]) }];
+  const lead = since.slice().sort((a, b) => b.pts.at(-1)[1] - a.pts.at(-1)[1])[0];
+  $('since-h').textContent = lead.name === 'Median wages' ? 'Median wages grew more than cost of living' : 'How the cart compares';
+  $('since-sub').textContent = `Percent change since ${base}`;
+  GROW($('since'), since);
   const clock = y => { const m = Math.round(total(y) / (D.years[y].weekly / 40) * 60); return `${Math.floor(m / 60)} hour${m >= 120 ? 's' : ''} ${m % 60} minutes`; };
   $('work').textContent = `At the median full-time wage, Kevin's cart took ${clock(base)} of work in ${base}. In ${last} it took ${clock(last)}.`;
 
@@ -144,7 +147,8 @@
 
   // ---- pizza ----
   const pz = done.filter(y => D.years[y].pizza).map(y => ({ year: y, pizza: D.years[y].pizza, pay: monthly(y) })), p0 = pz[0], p1 = pz.at(-1);
-  $('pizza-h').textContent = p1.pizza < p0.pizza && p1.pay > p0.pay ? `Pay ${p1.pay / p0.pay > 2.95 && p1.pay / p0.pay < 3.05 ? 'tripled' : `rose ${pct(100 * (p1.pay / p0.pay - 1), 0).replace('+', '')}`}. The price of 10 pizzas fell ${pct(100 * (p1.pizza / p0.pizza - 1), 0).slice(1)}.` : 'Median wages compared to the pizza price';
+  const slice = p => (100 * p.pizza / p.pay).toFixed(2) + '%';
+  $('pizza-h').textContent = `The pizza order went from ${slice(p0)} of a month's pay to ${slice(p1)}`;
   PIZZA($('pizza-plot'), pz);
 
   // ---- spreadsheet ----
