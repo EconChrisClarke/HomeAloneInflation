@@ -41,22 +41,20 @@ window.ART = (() => {
 
   /* Kevin at the checkout, drawn from scratch in flat shapes. Feet of the cart sit at y=440. */
   function shopper(){
-    const skin='#E9B892', skinD='#CF9A75', coat='#9A6A3E', coatD='#74492A', hat='#7B4A2B', hair='#C08A4A', wool='#F4EADB', steel='#C9D3DC';
-    const deer=['......#.#.#','......#.#.#','......#####','........#..','........###','.......####','#.....###..','.########..','.########..','.#######...','.#.#..#.#..','.#.#..#.#..'];
-    const stag=`<path d="${deer.map((r,y)=>[...r].map((c,x)=>c==='#'?`M${x} ${y}h1.050v1.050h-1.050z`:'').join('')).join('')}" fill="${wool}"/>`;
+    const skin='#E9B892', skinD='#CF9A75', coat='#9A6A3E', coatD='#74492A', hair='#C08A4A', knit='#EFE3CF', steel='#C9D3DC';
+    const flake=(x,y)=>`<path d="M${x-9} ${y}l9-9 9 9-9 9z" fill="${C.red}"/><circle cx="${x}" cy="${y}" r="3" fill="${knit}"/>`;
     const wires=Array.from({length:13},(_,i)=>{const t=i/12;return `M${72+476*t} 262L${112+396*t} 392`}).join('');
     const roll=(x,y)=>`<rect x="${x}" y="${y}" width="50" height="58" rx="9" fill="#fff"/><ellipse cx="${x+25}" cy="${y+9}" rx="24" ry="9" fill="#EAF1F6"/><ellipse cx="${x+25}" cy="${y+9}" rx="8" ry="3.500" fill="#A98A63"/><path d="M${x} ${y+36}h50" stroke="#8FC4E8" stroke-width="7"/>`;
     return `<svg viewBox="0 0 620 400">
       <path d="M168 336c-6-82 30-122 92-130h100c62 8 98 48 92 130z" fill="${coat}"/>
-      <path d="M276 202h68l22 134H254z" fill="${C.red}"/><path d="M310 226v110" stroke="${C.dred}" stroke-width="4"/><circle cx="318" cy="246" r="3.500" fill="${wool}"/><circle cx="318" cy="274" r="3.500" fill="${wool}"/>
+      <path d="M276 202h68l22 134H254z" fill="${C.red}"/><path d="M310 226v110" stroke="${C.dred}" stroke-width="4"/><circle cx="318" cy="246" r="3.500" fill="${knit}"/><circle cx="318" cy="274" r="3.500" fill="${knit}"/>
       <path d="M280 172h60v34c-14 16-46 16-60 0z" fill="${skinD}"/><path d="M276 196l34 24-20 20-24-32zM344 196l-34 24 20 20 24-32z" fill="${C.dred}"/>
       <path d="M264 200c-16 6-28 18-32 32l28 8-8 14 14 82h-22M356 200c16 6 28 18 32 32l-28 8 8 14-14 82h22" fill="${coatD}"/>
       <path d="M246 98h128c5 26 3 48-5 64H251c-8-16-10-38-5-64z" fill="${hair}"/><circle cx="250" cy="138" r="13" fill="${skinD}"/><circle cx="370" cy="138" r="13" fill="${skinD}"/>
       <path d="M254 100h112v36c0 36-24 60-56 60s-56-24-56-60z" fill="${skin}"/><path d="M254 100h112c-2 14-14 22-32 22-30 0-50-2-80 8z" fill="${hair}"/>
-      <path d="M242 90C240 42 268 16 310 16s70 26 68 74z" fill="${hat}"/><path d="M272 28q38-16 76 0l-9-7q-29-11-58 0z" fill="${C.red}"/>
-      <g transform="translate(268 34) scale(3.500)">${stag}</g><g transform="translate(352 34) scale(-3.500 3.500)">${stag}</g>
-      <rect x="234" y="78" width="152" height="32" rx="15" fill="${C.red}"/><path d="M250 84v20M265 83v22M280 82v24M295 82v24M310 82v24M325 82v24M340 82v24M355 83v22M370 84v20" stroke="${C.dred}" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="310" cy="10" r="15" fill="${C.red}"/>
+      <path d="M240 104C238 34 270 14 310 14s72 20 70 90z" fill="${knit}"/><path d="M243 76h134v-12H246zM256 36h108l-10-9H266z" fill="${C.red}"/>${flake(262,54)}${flake(294,51)}${flake(326,51)}${flake(358,54)}
+      <rect x="232" y="84" width="156" height="30" rx="14" fill="${knit}"/><path d="M250 86v26M268 86v26M286 86v26M304 86v26M322 86v26M340 86v26M358 86v26M374 87v24" stroke="#D6C6A9" stroke-width="4"/>
+      <circle cx="310" cy="13" r="13" fill="${C.red}"/>
       <path d="M200 308c4-26 14-42 36-54M420 308c-4-26-14-42-36-54" stroke="${coat}" stroke-width="44" stroke-linecap="round"/>
       <rect x="62" y="240" width="496" height="13" rx="6.500" fill="${C.pine}"/>
       
