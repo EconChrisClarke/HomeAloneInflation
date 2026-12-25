@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Alone Price Index</title>
+<meta name="description" content="What Kevin's grocery run in Home Alone would cost today, tracked every December by economist Chris Clarke.">
+<meta property="og:title" content="Home Alone Price Index">
+<meta property="og:description" content="Kevin paid $19.83 for groceries in 1990. Here is what the same cart costs today.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://econchrisclarke.github.io/HomeAloneInflation/">
+<meta property="og:image" content="https://econchrisclarke.github.io/HomeAloneInflation/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,700&family=Inter:wght@400;500;600;700&family=Jost:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#affordability">Skip to the content</a>
+
+<header class="hero">
+  <div id="lights" class="lights"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <nav class="bar" id="top" aria-label="Main">
+    <div class="links"><a href="#affordability">Affordability</a><a href="#pizza">Pizza</a><a href="#receipt">Receipts</a><a href="#methods">Methods</a><a href="#sheet">Spreadsheet</a><a href="#about">About</a></div>
+  </nav>
+  <div class="marquee"><h1>Home Alone <span>Price Index</span></h1></div>
+  <div class="hero-in">
+    <p class="claim">Kevin paid <span class="was">$19.83</span> for groceries. <span id="h-when">Today the same cart is</span> <span class="now" id="h-now">$44.59</span>.</p>
+  </div>
+  <figure class="star" id="chart">
+    <div class="star-head"><h2 id="star-h">Grocery prices rose 1.9% in 2025. Kevin's cart rose 0.4%.</h2>
+    <p>Annual inflation rate, percent change from the year before</p></div>
+    <div class="plot-box"><div class="plot" id="star"></div>
+    <a class="stamp" href="https://www.tiktok.com/@econchrisclarke" aria-label="EconChrisClarke"><span class="logo"></span><span class="mark">ECON<br>CHRIS<br>CLARKE</span></a></div>
+  </figure>
+</header>
+<div class="under"><div class="wrap">
+  <p class="lede">Every December, I track the <i>Home Alone</i> shopping cart.</p>
+  <p class="lede">Kevin's grocery basket rose higher this year because of toy inflation - army men rose by 24%!</p>
+  <p class="lede">Most media analysts get the wrong number, because they do not control for quantity changes over time.</p>
+  <p class="src">Source: EconChrisClarke calculations, BLS <a href="https://fred.stlouisfed.org/series/CUUR0000SAF11">CPI food at home</a>, November to November, not seasonally adjusted. I began tracking Kevin's groceries in 2023, so our first inflation reading is in 2024.</p>
+  <p class="pending" id="pending" hidden></p>
+</div></div>
+
+<main>
+<section class="gold" id="affordability">
+  <div class="wrap">
+    <h2>Affordability</h2>
+    <p class="intro">The more important question is how these higher prices affect a household's budget. Any reporting on price changes without considering wage changes is incomplete.</p>
+  </div>
+  <div class="wrap two charts">
+    <figure>
+      <h3 id="share-h"></h3>
+      <p class="sub">Kevin's groceries as a percent of median monthly earnings</p>
+      <div class="cols" id="share"></div>
+      <figcaption>Source: Home Alone Price Index; <a href="https://fred.stlouisfed.org/series/LES1252881500Q">BLS median usual weekly earnings, full-time workers, Q3</a> × 52/12. Data starts in 2023, so there is a gap after 1990.</figcaption>
+    </figure>
+    <figure>
+      <h3 id="since-h"></h3>
+      <p class="sub" id="since-sub"></p>
+      <div class="bars" id="since"></div>
+      <figcaption>Source: Home Alone Price Index; BLS <a href="https://fred.stlouisfed.org/series/CPIAUCNS">CPI all items</a> and <a href="https://fred.stlouisfed.org/series/CUUR0000SAF11">CPI food at home</a>, November; median weekly earnings, Q3.</figcaption>
+    </figure>
+  </div>
+  <p class="wrap work" id="work"></p>
+</section>
+
+<section class="rose" id="pizza">
+  <div class="wrap">
+    <div class="scene">
+      <div>
+        <h2>Pizza prices actually shrunk</h2>
+        <p class="intro">In the opening scene, Kevin's family orders 10 large pizzas from Little Nero's Pizza for $122.50 (plus tip). <a href="https://homealone.fandom.com/wiki/Little_Nero%27s_Pizza">Little Nero's</a> is a fictional take on the real-world Little Caesars. So, how much do 10 classic cheese and pepperoni pizzas from the genuine Little Caesars near the McCallister house compare?</p>
+      </div>
+      <figure><img src="img/pizza-scene.webp" width="848" height="451" loading="lazy" alt="Home Alone scene: a delivery driver holds a tall stack of pizza boxes next to a police officer. The subtitle reads: Okay, that's $122.50."><figcaption>Screenshot from <i>Home Alone</i>.</figcaption></figure>
+    </div>
+    <figure class="slices">
+      <h3 id="pizza-h"></h3>
+      <p class="sub">Percent change since 1990</p>
+      <div class="plot" id="pizza-plot"></div>
+      <figcaption>Source: Little Caesars online orders for 5 pepperoni and 5 cheese, with delivery, fees and tax, before tip; <a href="https://fred.stlouisfed.org/series/LES1252881500Q">BLS median usual weekly earnings, full-time workers, Q3</a> × 52/12. The dashed lines skip from 1990 to 2023.</figcaption>
+    </figure>
+    <div class="shots">
+      <h3>The Little Caesars orders</h3>
+      <p class="intro">I use the Little Caesars nearest to Kevin's house.</p>
+      <div class="gallery orders" id="orders"></div>
+    </div>
+  </div>
+</section>
+
+<section class="pine" id="receipt">
+  <div class="wrap">
+    <h2>Receipts</h2>
+    <p class="intro">In 1990 Kevin purchased 10 household items for $19.83. What would that be today? Pick a paint can to see each year's receipt.</p>
+    <div class="cans" id="cans" role="group" aria-label="Choose a year"></div>
+    <div class="shop">
+      <div class="paper" id="paper" aria-live="polite"></div>
+      <div class="shelf">
+        <div class="goods" id="goods" role="group" aria-label="Choose an item"></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="shots">
+      <h3>The collected screenshots</h3>
+      <p class="intro">These are my real data. I collect the prices from my local Walmart's online interface.</p>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </div>
+</section>
+
+<section class="navy" id="movers">
+  <div class="wrap">
+    <figure>
+      <h2 id="move-h"></h2>
+      <p class="sub">Percent change in price for the same quantity</p>
+      <div class="pick" id="pairs" role="group" aria-label="Choose years to compare"></div>
+      <div class="move" id="move"></div>
+      <p class="mnote" id="move-note"></p>
+      <figcaption>Source: Home Alone Price Index, Walmart.com, Pullman, WA. Whole cart includes tax. Marie Callender's Honey Roasted Turkey Breast (13 oz) was replaced by Roasted Turkey Breast &amp; Stuffing (11.85 oz) in 2025, so I scale it to 13 ounces. Tropicana was No Pulp in 2023 and Some Pulp since. Toy army men are a different set each year.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="red" id="methods">
+  <div class="wrap">
+    <h2>Methods</h2>
+    <p class="callout">General media reporting gets this question wrong.</p>
+    <p class="intro">See <a href="https://www.usatoday.com/story/graphics/2026/12/20/the-cost-of-groceries-in-home-alone-in-2026-dollars/93283547007/">USA Today's $60.49</a>, <a href="https://www.mor-tv.com/article/home-alone-grocery-plaza-cost-2026/74774147">MOR-TV's $55.12</a>, and <a href="https://www.heraldonline.com/news/state/north-carolina/article318715075.html">The Herald's $59.58 for Asheville, North Carolina</a>, as a few examples.</p>
+    <p class="intro">Comparing prices over time requires great care. Many packages now come in larger quantities than they did in 1990. This is the opposite of shrinkflation!</p>
+
+    <h3>What Kevin bought</h3>
+    <p class="intro">After meticulously <a href="https://www.youtube.com/watch?v=ayvmRhPx1hE">reviewing the scene</a>, we can identify the items and their sizes. We have a half gallon of milk, a 4-pack of Quilted Northern toilet paper, a <a href="https://youtu.be/ayvmRhPx1hE?t=35">Wonder Bread 20 oz loaf</a>, liquid Tide detergent, a half-gallon of Tropicana orange juice, 20 Snuggle dryer sheets, 100 sq ft of plastic wrap, two TV dinners (Turkey and Mac &amp; Cheese), and a small pack of army men, for the kids.</p>
+    <p class="intro">While Kevin's toilet paper purchase was a 4-pack, the smallest package of Quilted Northern found on Walmart.com features 6 rolls. We need to adjust the current price by 4/6. We do the same for the Snuggle dryer sheets and the Great Value plastic wrap, dividing their price by two to get the same quantities that Kevin purchased.</p>
+
+    <h3>How big is Kevin's Tide?</h3>
+    <figure class="measure">
+      <a href="img/tide-measure.webp" target="_blank" rel="noopener"><img src="img/tide-measure.webp" width="1500" height="930" loading="lazy" alt="Two marked-up screenshots from Home Alone. On the left, arrows compare the base of the milk jug with the base of the Tide bottle. On the right, an outline shows the Tide bottle standing taller than the milk."></a>
+      <figcaption>Screenshots from <i>Home Alone</i>, along with my measurements.</figcaption>
+    </figure>
+    <div class="explain">
+      <p>When I began this project in 2023, the <a href="https://www.tiktok.com/@econchrisclarke/video/7307062333262581038">product dimensions</a> noted that the base for the 37 oz is 6"x3" and is 9" tall. For comparison, the half-gallon of milk is also 3" wide and around 9" tall. The bases of these two items match in this first screenshot.</p>
+      <p>The problem? Kevin's Detergent is taller than the milk carton, so it's taller than 9". The 92 oz detergent is also 12" tall, however, the base is way too big at 8" instead of the 3". To make sure we're applying the right conversion, we need to know what detergent size was common in 1990. The best we could find is a <a href="https://www.pennlive.com/galleries/6RLIKHD25FF7NBGW4BZCQVISAE/">picture of a bottle from 1986 showing 64 fl oz</a>. Therefore, our calculations modify the current quantity to match the 64 oz. In 2023, that was 64/92.</p>
+    </div>
+
+    <div class="tide"><div><h3>Shrinkflation</h3>
+    <p id="tide-say"></p></div>
+    <div class="jugs" id="jugs"></div></div>
+    <p class="intro" id="hide-sub"></p>
+    <div class="hides" id="hides"></div>
+
+    <h3>Every quantity, every year</h3>
+    <p class="intro">Highlighted quantities changed from the year before.</p>
+    <div class="ledger" id="ledger" tabindex="0" role="region" aria-label="Package sizes by year"></div>
+    <div class="notes">
+      <p><b>Army men.</b> There are no name brand toy companies that make them. Every year, there are different companies and army toy bundles. The same 50 count set I selected in 2023 no longer exists. Since 2024, I went for the 100 count. The 2026 figures are 1.38 inches tall.</p>
+      <p><b>Marie Callender's.</b> Now their Turkey TV Dinner has stuffing in it. The quantity shrunk from 13 oz to 11.85 oz, so I adjust for the weight difference.</p>
+      <p><b>Tropicana.</b> I use Tropicana Pure Premium with Some Pulp. My 2023 basket was No Pulp. Kevin's was a half-gallon, and I track the 52 fl oz sold in 2023.</p>
+      <p><b>Taxes.</b> Modern sales taxes in the Chicago area are 10%. Most states do not tax grocery food items, but Illinois long had a 1% grocery sales tax. I use the same two rates every year, so a change in taxes does not change the index.</p>
+      <p><b>Coupon.</b> Kevin has a coupon from the paper, but the film never says how much it was for. The $19.83 is what he pays after using it. I do not use a coupon.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rose" id="sheet">
+  <div class="wrap">
+    <h2>Check my math</h2>
+    <p class="intro">This is the whole spreadsheet. Click any cell to see the formula. Download it and share it with your friends with a thumb drive.</p>
+    <div class="sheet" id="grid"></div>
+    <p class="acts"><button class="btn dark" id="xlsx" type="button">Download Excel file</button><button class="btn line" id="csv" type="button">Download CSV</button></p>
+  </div>
+</section>
+</main>
+
+<footer class="night" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>About</h2>
+      <p>I calculate the amount of Kevin McCallister's grocery purchase by using my local Walmart. There is no equivalent grocery store walking distance to Kevin's Chicago suburb home. I do use the Little Caesars nearest to Kevin's house and pay for the delivery fee.</p>
+      <p>Of course, this is a simple small-sample exercise. Our cost of living spans many more goods. The BLS currently tracks around <a href="https://www.bls.gov/opub/hom/cpi/design.htm">80,000 goods and services</a>. Other private inflation measures <a href="https://truflation.com/documents">track millions</a>.</p>
+      <p>The item links go to today's Walmart listings, so the price you see may not match the ones I recorded in December.</p>
+    </div>
+    <div>
+      <h2>See the earlier write ups and videos</h2>
+      <ul class="seen">
+        <li><a href="https://www.tiktok.com/@econchrisclarke/video/7587922452689292575">How Much Do Home Alone Groceries Cost Today?</a><small>TikTok video, December 2025. Also on <a href="https://www.youtube.com/watch?v=kOMKsIlXy_E">YouTube</a></small></li>
+        <li><a href="https://econchrisclarke.wordpress.com/2024/12/23/home-alone-price-index-2024/">Home Alone Price Index 2024</a><small>The write up on my blog, December 2024</small></li>
+        <li><a href="https://www.mondayeconomist.com/p/home-alone-prices">Monday Morning Economist</a><small>With my friend Jadrian Wooten, December 2023</small></li>
+        <li><a href="https://www.tiktok.com/@econchrisclarke/video/7307062333262581038">How I measured the items</a><small>TikTok video, November 2023</small></li>
+      </ul>
+      <a class="sig" href="https://www.tiktok.com/@econchrisclarke"><span class="logo"></span><span class="mark">ECON<br>CHRIS<br>CLARKE</span></a>
+      <p class="bio">Chris Clarke teaches Economics at Washington State University. Follow his work on <a href="https://www.tiktok.com/@econchrisclarke">TikTok</a>, <a href="https://www.instagram.com/econchrisclarke/">Instagram</a>, <a href="https://www.youtube.com/@EconChrisClarke">YouTube</a>, <a href="https://x.com/EconChrisClarke">X</a>, or <a href="https://econchrisclarke.substack.com/">Substack</a>.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="viewer" id="viewer" aria-label="Price screenshot"><div class="vbar"><b id="v-title"></b><span><button type="button" id="v-prev">Previous year</button><button type="button" id="v-next">Next year</button><button type="button" id="v-close">Close</button></span></div><div class="vscroll"><img id="v-img" alt=""></div></dialog>
+<img class="peek" id="peek" alt="" aria-hidden="true">
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
